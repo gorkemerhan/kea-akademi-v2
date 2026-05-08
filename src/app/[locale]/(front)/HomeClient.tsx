@@ -122,7 +122,7 @@ export default function HomeClient({ stats }: { stats: any[] }) {
               src="/images/hero-phoenix-mobile.png" 
               alt="KEA Hero Phoenix Background Mobile" 
               fill 
-              className="object-cover object-center opacity-90"
+              className="object-cover object-[50%_10%] opacity-90"
               priority
             />
           </div>
