@@ -84,7 +84,7 @@ export default function Hakkimizda() {
             <motion.div 
               {...fadeInUp}
               transition={{ delay: 0.2 }}
-              className="relative h-[450px] rounded-[2.5rem] overflow-hidden shadow-2xl"
+              className="relative aspect-[4/5] md:aspect-auto md:h-[450px] w-full rounded-[2.5rem] overflow-hidden shadow-2xl mt-8 md:mt-0"
             >
               <Image 
                 src="/images/hakkimizda-meeting.jpg" 

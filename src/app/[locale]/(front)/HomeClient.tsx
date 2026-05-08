@@ -177,7 +177,7 @@ export default function HomeClient({ stats }: { stats: any[] }) {
             <motion.div 
               {...fadeInUp}
               transition={{ delay: 0.2, duration: 0.6 }}
-              className="relative h-[420px] rounded-3xl overflow-hidden shadow-2xl"
+              className="relative aspect-[4/5] md:aspect-auto md:h-[420px] w-full rounded-3xl overflow-hidden shadow-2xl mt-8 md:mt-0"
             >
               <Image 
                 src="/images/kea-nedir-classroom.png" 
