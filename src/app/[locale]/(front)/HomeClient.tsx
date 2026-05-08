@@ -183,7 +183,7 @@ export default function HomeClient({ stats }: { stats: any[] }) {
                 src="/images/kea-nedir-classroom.png" 
                 alt="KEA Eğitim Uygulaması" 
                 fill 
-                className="object-cover"
+                className="object-cover object-[75%_center] md:object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-kea-navy)]/40 to-transparent" />
             </motion.div>
