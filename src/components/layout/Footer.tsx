@@ -11,7 +11,7 @@ const content = {
     courses: 'Eğitimler',
     universities: 'Üniversite İşbirlikleri',
     contact: 'İletişim',
-    location: 'Kocaeli, Türkiye',
+    location: '144. no:, İbrikdere, 6. Sk., 41255 Kartepe/Kocaeli',
     copyright: 'Keskin Emaye Akademisi. Tüm hakları saklıdır.',
   },
   en: {
@@ -21,7 +21,7 @@ const content = {
     courses: 'Trainings',
     universities: 'University Collaborations',
     contact: 'Contact',
-    location: 'Kocaeli, Turkey',
+    location: '144. no:, İbrikdere, 6. Sk., 41255 Kartepe/Kocaeli',
     copyright: 'Keskin Enamel Academy. All rights reserved.',
   }
 }
