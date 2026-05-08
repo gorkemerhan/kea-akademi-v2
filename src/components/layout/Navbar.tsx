@@ -199,8 +199,12 @@ export default function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <button
-          className={`md:hidden z-50 ${scrolled || isOpen ? 'text-[var(--color-kea-navy)]' : 'text-white'}`}
-          onClick={() => setIsOpen(!isOpen)}
+          className={`md:hidden relative z-[100] p-2 -mr-2 cursor-pointer touch-manipulation ${scrolled || isOpen ? 'text-[var(--color-kea-navy)]' : 'text-white'}`}
+          onClick={(e) => {
+            e.stopPropagation()
+            setIsOpen(!isOpen)
+          }}
+          aria-label="Menü"
         >
           {isOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
