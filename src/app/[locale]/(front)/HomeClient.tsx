@@ -122,7 +122,7 @@ export default function HomeClient({ stats }: { stats: any[] }) {
               src="/images/hero-phoenix-mobile.png" 
               alt="KEA Hero Phoenix Background Mobile" 
               fill 
-              className="object-cover object-[center_bottom] opacity-90"
+              className="object-cover object-center opacity-90"
               priority
             />
           </div>
@@ -131,15 +131,15 @@ export default function HomeClient({ stats }: { stats: any[] }) {
           <div className="absolute inset-0 bg-gradient-to-t from-[#001726] via-transparent to-transparent opacity-80" />
         </div>
 
-        <div className="container mx-auto px-4 md:px-8 relative z-10">
+        <div className="container mx-auto px-4 md:px-8 relative z-10 mt-10 md:mt-0">
           <div className="w-full text-left">
             <motion.h1 
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
-              className="text-[2.5rem] leading-[1.1] md:text-5xl lg:text-6xl font-serif font-bold mb-8 md:mb-10 tracking-wide"
+              className="text-3xl sm:text-4xl leading-[1.2] md:text-5xl lg:text-6xl font-serif font-bold mb-6 md:mb-10 tracking-wide"
             >
-              <span className="text-[var(--color-kea-orange)] block mb-2 md:whitespace-nowrap">{c.heroSlogan[0]}</span>
+              <span className="text-[var(--color-kea-orange)] block mb-1 md:mb-2 md:whitespace-nowrap">{c.heroSlogan[0]}</span>
               <span className="text-white block md:whitespace-nowrap">{c.heroSlogan[1]}</span>
             </motion.h1>
             <motion.div
@@ -149,9 +149,9 @@ export default function HomeClient({ stats }: { stats: any[] }) {
             >
               <Link 
                 href="/egitimler" 
-                className="inline-flex items-center gap-3 bg-[var(--color-kea-orange)] hover:bg-[#e67300] text-white px-8 py-4 rounded-full font-bold text-lg transition-all hover:scale-105 shadow-[0_0_20px_rgba(245,124,0,0.4)]"
+                className="inline-flex items-center gap-2 bg-[var(--color-kea-orange)] hover:bg-[#e67300] text-white px-6 py-3 md:px-8 md:py-4 rounded-full font-bold text-sm md:text-lg transition-all hover:scale-105 shadow-[0_0_20px_rgba(245,124,0,0.4)]"
               >
-                {c.heroBtn} <ArrowRight size={20} />
+                {c.heroBtn} <ArrowRight size={16} className="md:w-5 md:h-5" />
               </Link>
             </motion.div>
           </div>
