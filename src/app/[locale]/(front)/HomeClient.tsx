@@ -142,7 +142,7 @@ export default function HomeClient({ stats }: { stats: any[] }) {
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
-              className="text-[1.75rem] min-[390px]:text-3xl sm:text-4xl leading-[1.2] md:text-5xl lg:text-6xl font-serif font-bold mb-6 md:mb-10 tracking-normal md:tracking-wide"
+              className="text-[1.5rem] min-[375px]:text-[1.65rem] min-[414px]:text-[1.85rem] sm:text-4xl leading-[1.2] md:text-5xl lg:text-6xl font-serif font-bold mb-6 md:mb-10 tracking-normal md:tracking-wide"
             >
               <span className="text-[var(--color-kea-orange)] block mb-1 md:mb-2 whitespace-nowrap">{c.heroSlogan[0]}</span>
               <span className="text-white block whitespace-nowrap">{c.heroSlogan[1]}</span>
