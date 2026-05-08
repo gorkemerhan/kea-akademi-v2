@@ -105,9 +105,9 @@ export default function UniversitelerClient({ universities: dynamicUniversities 
                 transition={{ duration: 0.4, delay: index * 0.1 }}
                 className="flex flex-col items-center gap-6 group"
               >
-                <div className="w-full aspect-[4/3] bg-white rounded-3xl border border-gray-100 flex items-center justify-center p-8 shadow-[0_10px_40px_rgba(0,0,0,0.03)] group-hover:shadow-[0_20px_60px_rgba(0,0,0,0.08)] group-hover:-translate-y-2 transition-all duration-300">
+                <div className="w-full aspect-[4/3] bg-white rounded-3xl border border-gray-100 flex items-center justify-center p-8 shadow-[0_10px_40px_rgba(0,0,0,0.03)] md:group-hover:shadow-[0_20px_60px_rgba(0,0,0,0.08)] md:group-hover:-translate-y-2 transition-all duration-300">
                   {uni.logoUrl ? (
-                    <div className="relative w-full h-full grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100 transition-all">
+                    <div className="relative w-full h-full grayscale-0 opacity-100 md:grayscale md:group-hover:grayscale-0 md:opacity-70 md:group-hover:opacity-100 transition-all">
                       <Image 
                         src={uni.logoUrl} 
                         alt={uni.name}
