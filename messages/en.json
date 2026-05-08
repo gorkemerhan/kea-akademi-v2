@@ -1,0 +1,17 @@
+{
+  "Navbar": {
+    "about": "About Us",
+    "kea_who": "Who is KEA",
+    "kea_what": "What is KEA",
+    "mission": "Mission",
+    "vision": "Vision",
+    "overview": "Enamel Overview",
+    "overview_about": "About Enamel",
+    "overview_sector": "Sector Information",
+    "overview_world": "Enamel in the World",
+    "courses": "Courses",
+    "universities": "Universities",
+    "universities_collab": "University Collaborations",
+    "contact": "Contact"
+  }
+}

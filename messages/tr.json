@@ -1,0 +1,17 @@
+{
+  "Navbar": {
+    "about": "Hakkımızda",
+    "kea_who": "KEA Kimdir",
+    "kea_what": "KEA Nedir",
+    "mission": "Misyon",
+    "vision": "Vizyon",
+    "overview": "Emaye Genel Bakış",
+    "overview_about": "Emaye Hakkında Bilgilendirme",
+    "overview_sector": "Sektör Bilgileri",
+    "overview_world": "Dünyada Emaye Kullanım Bilgileri",
+    "courses": "Eğitimler",
+    "universities": "Üniversiteler",
+    "universities_collab": "Üniversitelerle Yapılan İşbirlikleri",
+    "contact": "İletişim"
+  }
+}
