@@ -234,10 +234,17 @@ export default function HomeClient({ stats }: { stats: any[] }) {
       <section className="py-24 bg-[var(--color-kea-light)]">
         <div className="container mx-auto px-4 md:px-8">
           <motion.div {...fadeInUp} className="text-center mb-16">
-            <span className="inline-block px-4 py-1 bg-[var(--color-kea-orange)]/10 text-[var(--color-kea-orange)] font-bold text-sm rounded-full mb-4 uppercase tracking-widest">
+            <span className="inline-block px-4 py-1 bg-[var(--color-kea-orange)]/10 text-[var(--color-kea-orange)] font-bold text-sm rounded-full mb-6 uppercase tracking-widest">
               {c.modulesSubtitle}
             </span>
-            <h2 className="text-4xl font-serif font-bold text-[var(--color-kea-navy)] mb-4">{c.modulesTitle}</h2>
+            <h2 className="text-3xl md:text-4xl leading-[1.4] md:leading-normal font-serif font-bold text-[var(--color-kea-navy)] mb-6">
+              {c.modulesTitle.split('(')[0]}
+              {c.modulesTitle.split('(')[1] && (
+                <span className="font-normal block mt-1 md:inline md:mt-0">
+                  ({c.modulesTitle.split('(')[1]}
+                </span>
+              )}
+            </h2>
             <div className="w-20 h-1 bg-[var(--color-kea-orange)] mx-auto" />
           </motion.div>
           
