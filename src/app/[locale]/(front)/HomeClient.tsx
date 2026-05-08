@@ -126,9 +126,14 @@ export default function HomeClient({ stats }: { stats: any[] }) {
               priority
             />
           </div>
-          {/* Gradient to darken the left side for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#001726] via-[#001726]/70 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#001726] via-transparent to-transparent opacity-80" />
+          {/* Gradients for Text Readability */}
+          {/* Desktop: Darken left and bottom */}
+          <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#001726] via-[#001726]/70 to-transparent" />
+          <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#001726] via-transparent to-transparent opacity-80" />
+          
+          {/* Mobile: Darken top for text, leave the rest vivid */}
+          <div className="block md:hidden absolute inset-0 bg-gradient-to-b from-[#001726] via-[#001726]/40 to-transparent h-[70%]" />
+          <div className="block md:hidden absolute inset-0 bg-gradient-to-t from-[#001726] via-transparent to-transparent h-[20%] top-auto" />
         </div>
 
         <div className="container mx-auto px-4 md:px-8 relative z-10 mt-10 md:mt-0">
