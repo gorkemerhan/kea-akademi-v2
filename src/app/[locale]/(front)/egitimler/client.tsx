@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { ArrowRight, BookOpen, FlaskConical, Microscope, Activity, ChevronRight, ChevronLeft } from 'lucide-react'
 import { useLocale } from 'next-intl'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -92,6 +92,7 @@ export default function EgitimlerClient({ courses }: EgitimlerClientProps) {
   const locale = useLocale() as 'tr' | 'en'
   const c = staticContent[locale] ?? staticContent.tr
   const scrollRef = useRef<HTMLDivElement>(null)
+  const [activeCard, setActiveCard] = useState<number | null>(null)
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -164,14 +165,17 @@ export default function EgitimlerClient({ courses }: EgitimlerClientProps) {
               Eğitim programları yükleniyor...
             </div>
           )}
-          {courses.map((course, i) => (
+          {courses.map((course, i) => {
+            const isActive = activeCard === i;
+            return (
             <motion.div 
               key={i}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="min-w-[280px] md:min-w-[340px] bg-white rounded-[2rem] overflow-hidden border border-gray-100 shadow-[0_20px_50px_rgba(0,0,0,0.05)] snap-start group"
+              className="min-w-[280px] md:min-w-[340px] bg-white rounded-[2rem] overflow-hidden border border-gray-100 shadow-[0_20px_50px_rgba(0,0,0,0.05)] snap-start group cursor-pointer"
+              onClick={() => setActiveCard(isActive ? null : i)}
             >
               <div className="relative h-[420px] overflow-hidden">
                 {course.imageUrl && (
@@ -179,18 +183,18 @@ export default function EgitimlerClient({ courses }: EgitimlerClientProps) {
                     src={course.imageUrl} 
                     alt={course.title?.[locale] || course.title?.tr || ''} 
                     fill 
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    className={`object-cover transition-transform duration-700 md:group-hover:scale-110 ${isActive ? 'scale-110' : ''}`}
                   />
                 )}
-                {/* Overlay to darken image on hover (always dark on mobile) for better text readability */}
-                <div className="absolute inset-0 bg-[var(--color-kea-navy)]/85 md:bg-[var(--color-kea-navy)]/0 md:group-hover:bg-[var(--color-kea-navy)]/85 transition-colors duration-500 z-0" />
+                {/* Overlay to darken image on hover or tap */}
+                <div className={`absolute inset-0 transition-colors duration-500 z-0 md:bg-[var(--color-kea-navy)]/0 md:group-hover:bg-[var(--color-kea-navy)]/85 ${isActive ? 'bg-[var(--color-kea-navy)]/85' : 'bg-[var(--color-kea-navy)]/0'}`} />
                 <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-kea-navy)] via-[var(--color-kea-navy)]/20 to-transparent" />
                 
-                <div className="absolute inset-0 p-10 flex flex-col justify-end text-white">
-                  <h3 className="text-2xl font-bold mb-4 transform -translate-y-2 md:translate-y-0 md:group-hover:-translate-y-2 transition-transform duration-300">
+                <div className="absolute inset-0 p-10 flex flex-col justify-end text-white pointer-events-none relative z-10">
+                  <h3 className={`text-2xl font-bold mb-4 transform md:translate-y-0 md:group-hover:-translate-y-2 transition-transform duration-300 ${isActive ? '-translate-y-2' : 'translate-y-0'}`}>
                     {course.title?.[locale] || course.title?.tr || course.title}
                   </h3>
-                  <div className="h-auto opacity-100 md:h-0 md:group-hover:h-auto overflow-hidden md:opacity-0 md:group-hover:opacity-100 transition-all duration-500">
+                  <div className={`overflow-hidden transition-all duration-500 md:h-0 md:group-hover:h-auto md:opacity-0 md:group-hover:opacity-100 ${isActive ? 'h-auto opacity-100' : 'h-0 opacity-0'}`}>
                     <p className="text-white/80 text-sm leading-relaxed mb-6">
                       {course.content?.[locale] || course.content?.tr || course.content}
                     </p>
@@ -198,7 +202,7 @@ export default function EgitimlerClient({ courses }: EgitimlerClientProps) {
                 </div>
               </div>
             </motion.div>
-          ))}
+          )})}
         </div>
       </section>
 

@@ -104,30 +104,43 @@ export default function HomeClient({ stats }: { stats: any[] }) {
     <div className="flex flex-col min-h-screen">
 
       {/* Slogan Section */}
-      <section className="relative pt-48 pb-32 md:py-48 bg-[#001c26] overflow-hidden min-h-[700px] flex items-center">
+      <section className="relative pt-[140px] pb-10 md:py-48 bg-[#001c26] overflow-hidden min-h-[100dvh] md:min-h-[700px] flex items-start md:items-center">
         <div className="absolute inset-0 z-0">
-          <Image 
-            src="/images/hero-phoenix.png" 
-            alt="KEA Hero Phoenix Background" 
-            fill 
-            className="object-cover object-center md:object-[80%_center] opacity-90"
-            priority
-          />
+          {/* Desktop Image */}
+          <div className="hidden md:block absolute inset-0">
+            <Image 
+              src="/images/hero-phoenix.png" 
+              alt="KEA Hero Phoenix Background Desktop" 
+              fill 
+              className="object-cover object-[80%_center] opacity-90"
+              priority
+            />
+          </div>
+          {/* Mobile Image */}
+          <div className="block md:hidden absolute inset-0">
+            <Image 
+              src="/images/hero-phoenix-mobile.png" 
+              alt="KEA Hero Phoenix Background Mobile" 
+              fill 
+              className="object-cover object-[center_bottom] opacity-90"
+              priority
+            />
+          </div>
           {/* Gradient to darken the left side for text readability */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#001726] via-[#001726]/70 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#001726] via-transparent to-transparent opacity-80" />
         </div>
 
         <div className="container mx-auto px-4 md:px-8 relative z-10">
-          <div className="max-w-4xl lg:max-w-5xl text-left">
+          <div className="w-full text-left">
             <motion.h1 
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
-              className="text-4xl md:text-6xl lg:text-[4.5rem] font-serif font-bold mb-10 leading-tight tracking-wide"
+              className="text-[2.5rem] leading-[1.1] md:text-5xl lg:text-6xl font-serif font-bold mb-8 md:mb-10 tracking-wide"
             >
-              <span className="text-[var(--color-kea-orange)] block mb-2">{c.heroSlogan[0]}</span>
-              <span className="text-white block">{c.heroSlogan[1]}</span>
+              <span className="text-[var(--color-kea-orange)] block mb-2 md:whitespace-nowrap">{c.heroSlogan[0]}</span>
+              <span className="text-white block md:whitespace-nowrap">{c.heroSlogan[1]}</span>
             </motion.h1>
             <motion.div
               initial={{ opacity: 0, y: 20 }}

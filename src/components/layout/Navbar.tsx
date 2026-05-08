@@ -90,8 +90,8 @@ export default function Navbar() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
-      className={`fixed top-0 w-full z-50 transition-colors duration-300 ${
-        scrolled ? 'bg-white/95 backdrop-blur-md shadow-md py-3' : 'bg-transparent py-5'
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        scrolled ? 'bg-white shadow-md py-3' : 'bg-transparent py-5'
       }`}
     >
       <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
@@ -199,8 +199,9 @@ export default function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <button
-          className={`md:hidden relative z-[100] p-2 -mr-2 cursor-pointer touch-manipulation ${scrolled || isOpen ? 'text-[var(--color-kea-navy)]' : 'text-white'}`}
+          className={`md:hidden relative z-[100] p-4 -mr-4 cursor-pointer touch-manipulation transform-gpu ${scrolled || isOpen ? 'text-[var(--color-kea-navy)]' : 'text-white'}`}
           onClick={(e) => {
+            e.preventDefault()
             e.stopPropagation()
             setIsOpen(!isOpen)
           }}
