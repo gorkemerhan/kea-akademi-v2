@@ -55,7 +55,7 @@ export default function EmayeGenelBakis() {
                 transition={{ duration: 0.6 }}
                 className="relative w-48 h-48 md:w-64 md:h-64 shrink-0"
               >
-                <div className="absolute inset-0 rounded-full border-4 border-[var(--color-kea-orange)] shadow-2xl overflow-hidden">
+                <div className="absolute inset-0 rounded-full border-4 border-[var(--color-kea-green)] shadow-2xl overflow-hidden">
                   <Image 
                     src="/images/emaye-nedir-title.png" 
                     alt="Enamel Frit Shards" 
@@ -73,7 +73,7 @@ export default function EmayeGenelBakis() {
                 >
                   {c.heroTitle}
                 </motion.h1>
-                <div className="w-24 h-1 bg-[var(--color-kea-orange)] mx-auto md:mx-0" />
+                <div className="w-24 h-1 bg-[var(--color-kea-green)] mx-auto md:mx-0" />
               </div>
             </div>
             
@@ -81,7 +81,7 @@ export default function EmayeGenelBakis() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-xl md:text-2xl text-white/90 leading-relaxed border-l-4 border-[var(--color-kea-orange)] pl-8"
+              className="text-xl md:text-2xl text-white/90 leading-relaxed border-l-4 border-[var(--color-kea-green)] pl-8"
             >
               {c.heroText}
             </motion.p>
@@ -153,7 +153,7 @@ export default function EmayeGenelBakis() {
                 </div>
                 <div>
                   <h2 className="text-3xl md:text-5xl font-serif font-bold tracking-wide">{c.sectorTitle}</h2>
-                  <div className="w-20 h-1 bg-[var(--color-kea-orange)] mt-2" />
+                  <div className="w-20 h-1 bg-[var(--color-kea-green)] mt-2" />
                 </div>
               </div>
               <p className="text-lg text-white/95 leading-relaxed font-light">
