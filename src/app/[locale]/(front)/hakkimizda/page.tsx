@@ -90,7 +90,7 @@ export default function Hakkimizda() {
                 src="/images/hakkimizda-meeting.jpg" 
                 alt="KEA Hakkında" 
                 fill 
-                className="object-cover"
+                className="object-cover object-[75%_center] md:object-center"
               />
             </motion.div>
           </div>
