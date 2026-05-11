@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowRight, BookOpen, FlaskConical, Microscope, Activity, ChevronRight, ChevronLeft } from 'lucide-react'
 import { useLocale } from 'next-intl'
 import { useRef, useState } from 'react'
@@ -249,9 +250,9 @@ export default function EgitimlerClient({ courses }: EgitimlerClientProps) {
         <div className="container mx-auto px-4 text-center relative z-10">
           <motion.div {...fadeInUp}>
             <h2 className="text-3xl md:text-5xl font-serif font-bold text-white mb-8">{c.ctaTitle}</h2>
-            <button className="bg-[var(--color-kea-pink)] hover:brightness-90 text-white px-12 py-5 rounded-full font-bold text-lg transition-all hover:scale-105 shadow-2xl">
+            <Link href="/iletisim" className="inline-block bg-[var(--color-kea-pink)] hover:brightness-90 text-white px-12 py-5 rounded-full font-bold text-lg transition-all hover:scale-105 shadow-2xl">
               {c.ctaBtn}
-            </button>
+            </Link>
           </motion.div>
         </div>
       </section>
