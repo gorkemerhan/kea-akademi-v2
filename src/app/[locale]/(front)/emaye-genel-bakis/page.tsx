@@ -42,7 +42,7 @@ export default function EmayeGenelBakis() {
   return (
     <div className="bg-white min-h-screen">
       {/* Hero Section (Dark Navy with Circular Image and Title) */}
-      <section className="relative pt-40 pb-24 md:pt-56 md:pb-32 bg-[var(--color-kea-navy)] overflow-hidden">
+      <section id="emaye-hakkinda" className="relative pt-40 pb-24 md:pt-56 md:pb-32 bg-[var(--color-kea-navy)] overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-kea-navy)] to-[var(--color-kea-petrol)]/80 z-10" />
         <div className="absolute inset-0 bg-[url('/images/emaye-nedir-hero-bg.jpg')] bg-cover bg-center opacity-20" />
         
@@ -135,6 +135,7 @@ export default function EmayeGenelBakis() {
           
           {/* Sektör Bilgileri Kartı */}
           <motion.div 
+            id="sektor-bilgileri"
             {...fadeInUp}
             className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[var(--color-kea-pink)] to-[#9e2746] text-white p-10 md:p-14 shadow-2xl"
           >
@@ -164,6 +165,7 @@ export default function EmayeGenelBakis() {
 
           {/* Dünyada Emaye Kullanımı Kartı */}
           <motion.div 
+            id="dunyada-emaye"
             {...fadeInUp}
             transition={{ delay: 0.2 }}
             className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[var(--color-kea-petrol)] to-[#0a4742] text-white p-10 md:p-14 shadow-2xl"
