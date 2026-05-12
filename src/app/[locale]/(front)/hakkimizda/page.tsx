@@ -15,7 +15,7 @@ const fadeInUp = {
 const content = {
   tr: {
     heroTitle: 'Hakkımızda',
-    heroSub: 'Sektördeki 20 yılı aşkın tecrübemizi akademik derinlik ve modern eğitim teknikleriyle harmanlıyoruz.',
+    heroSub: 'Sektördeki 45 yıllık tecrübemizi akademik derinlik ve modern eğitim teknikleriyle harmanlıyoruz.',
     mainText: 'Keskin Emaye Akademisi (KEA), emaye sektöründeki teknik eğitim ve uzmanlık ihtiyacını karşılamak amacıyla, Kocaeli merkezli eğitim platformudur. Başta Sakarya Üniversitesi olmak üzere önde gelen üniversiteler ve sektörün duayen isimleriyle yapılan iş birliği protokolleri, model fabrika tesisi ile sektör paydaşlarına ve öğrencilere emaye teknolojileri konusunda teorik ve pratiği birleştiren eğitimler sunmaktadır.',
     missionTitle: 'Misyonumuz',
     missionText: 'Akademinin temel varlık sebebi, emaye kimyası ve frit teknolojileri gibi teknik alanlarda uzmanlaşmış nitelikli insan kaynağı yetiştirerek sektördeki üretim kalitesini ve verimliliğini bilimsel temellere dayandırmaktır. Bu doğrultuda Üniversitelerle ile kurulan aktif iş birliği sayesinde akademik bilgi birikimi endüstriyel pratikle birleştirilmekte ve sektör paydaşlarının uzmanlık seviyeleri uluslararası standartlara taşınmaktadır.',
@@ -24,7 +24,7 @@ const content = {
   },
   en: {
     heroTitle: 'About Us',
-    heroSub: 'We blend our more than 20 years of experience in the sector with academic depth and modern training techniques.',
+    heroSub: 'We blend our 45 years of experience in the sector with academic depth and modern training techniques.',
     mainText: 'Keskin Enamel Academy (KEA) is an education platform based in Kocaeli, established to meet the technical training and specialization needs in the enamel sector. Through cooperation protocols carried out with leading universities, primarily Sakarya University, and distinguished figures of the industry, it offers trainings that combine theory and practice in enamel technologies to industry stakeholders and students with its model factory facility.',
     missionTitle: 'Our Mission',
     missionText: 'The main reason for the existence of the academy is to base production quality and efficiency in the sector on scientific foundations by training qualified human resources specialized in technical fields such as enamel chemistry and frit technologies. In this direction, thanks to active cooperation established with universities, academic knowledge is combined with industrial practice, and the expertise levels of sector stakeholders are raised to international standards.',

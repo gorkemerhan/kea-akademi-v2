@@ -15,9 +15,9 @@ const fadeInUp = {
 const content = {
   tr: {
     heroTitle: 'Emaye Nedir?',
-    heroText: 'Emaye, metal yüzeylerin yüksek sıcaklıklarda inorganik ve cam yapılı bir malzeme ile kaplanması sonucu elde edilen üstün nitelikli bir koruma teknolojisidir. Sadece bir kaplama türü değil, aynı zamanda metalin mukavemetini camın kimyasal direnci ve estetiğiyle birleştiren bir mühendislik çözümüdür. KEA olarak biz, bu geleneksel kaplama sanatını modern analiz yöntemleriyle birleştirerek en yüksek kalite standartlarına ulaştırmayı hedefliyoruz.',
+    heroText: 'Emaye metal yüzeylere yapılan cam kaplamadır. Bu kaplama sayesinde yüzeylere ısı, korozyon, asit , buhar dayanımı gibi özellikler kazandırılmaktadır. Yani sadece bir kaplama türü değil, aynı zamanda metalin mukavemetini camın kimyasal direnci ve estetiğiyle birleştiren bir mühendislik çözümüdür. Kea olarak biz, geleneksel kaplama sanatını modern üretim teknikleriyle ve yetişmiş uzman kadrolarla birleştirerek en yüksek kalite standartlarına ulaşmayı hedefliyoruz.',
     artTitle: 'Cam ve Metalin Sanatı',
-    artText: 'Emayeleme süreci, camın (emaye fridi) ve metalin mükemmel uyumunu temsil eder. Metale özgü yapısal güç ile camın pürüzsüz, hijyenik ve dayanıklı yüzeyi, fırınlama aşamasında moleküler düzeyde birleşerek tek bir gövde haline gelir. Bu benzersiz bağ, mutfak gereçlerinden beyaz eşyaya, mimari panellerden endüstriyel tanklara kadar geniş bir yelpazede yüksek performanslı çözümler sunar.',
+    artText: 'Emayeleme süreci, camın (emaye friti) ve metalin mükemmel uyumunu temsil eder. Metale özgü yapısal güç ile camın pürüzsüz, hijyenik ve dayanıklı yüzeyi, fırınlama aşamasında moleküler düzeyde birleşerek tek bir gövde haline gelir. Bu benzersiz bağ, mutfak gereçlerinden beyaz eşyaya, mimari panellerden endüstriyel tanklara kadar geniş bir yelpazede yüksek performanslı çözümler sunar.',
     sectorTitle: 'Sektör Bilgileri',
     sectorText: 'Endüstriyel üretimde emaye; beyaz eşya grubundan mimari panellere, endüstriyel mutfak ekipmanlarından enerji sistemlerine kadar çok geniş bir yelpazede stratejik öneme sahiptir. Isı direnci, hijyenik yüzey yapısı ve korozyon engelleme özellikleriyle otomotiv ve inşaat gibi lokomotif sektörlerin vazgeçilmez bir parçasıdır. Sektörel bilgi birikimimiz, bu geniş kullanım alanındaki tüm prosesleri kapsayacak şekilde yapılandırılmıştır.',
     worldTitle: 'Dünyada Emaye Kullanımı',
@@ -25,7 +25,7 @@ const content = {
   },
   en: {
     heroTitle: 'What is Enamel?',
-    heroText: 'Enamel is a high-quality protection technology obtained by coating metal surfaces with an inorganic and glass-based material at high temperatures. It is not only a type of coating but also an engineering solution that combines the strength of metal with the chemical resistance and aesthetics of glass. As KEA, we aim to reach the highest quality standards by combining this traditional coating art with modern analysis methods.',
+    heroText: 'Enamel is a glass-based coating applied to metal surfaces. Through this process, surfaces gain resistance to heat, corrosion, acids, and steam while also achieving long-lasting durability and a refined appearance. More than simply a coating method, enamel represents an advanced engineering solution that combines the structural strength of metal with the chemical resistance and aesthetic qualities of glass. At Kea, we bring together the heritage of traditional enameling craftsmanship with modern production technologies and highly trained specialists to deliver solutions that meet the highest standards of quality, performance, and reliability.',
     artTitle: 'The Art of Glass and Metal',
     artText: 'The enameling process represents the perfect harmony of glass (enamel frit) and metal. The structural strength unique to metal and the smooth, hygienic, and durable surface of glass combine at the molecular level during the firing stage to become a single body. This unique bond offers high-performance solutions in a wide range of applications, from kitchenware to white goods, architectural panels to industrial tanks.',
     sectorTitle: 'Sector Information',

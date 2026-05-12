@@ -103,7 +103,7 @@ export default function Iletisim() {
                 </div>
                 <div>
                   <h3 className="font-bold text-lg mb-1">{c.email}</h3>
-                  <p className="opacity-70 text-lg">info@keaakademi.com</p>
+                  <p className="opacity-70 text-lg">info@keskinenamelacademy.com.tr</p>
                 </div>
               </div>
               

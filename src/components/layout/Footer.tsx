@@ -53,8 +53,8 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-semibold text-white mb-4">{c.contact}</h3>
             <ul className="space-y-2 text-sm">
-              <li>info@keaakademi.com</li>
-              <li>+90 555 123 45 67</li>
+              <li>info@keskinenamelacademy.com.tr</li>
+              <li>-</li>
               <li>{c.location}</li>
             </ul>
           </div>
