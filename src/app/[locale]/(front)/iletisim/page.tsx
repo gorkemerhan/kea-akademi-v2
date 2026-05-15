@@ -1,174 +1,18 @@
-'use client'
+import { getLocale } from 'next-intl/server'
+import { client } from '@/sanity/lib/client'
+import ContactClient from './ContactClient'
 
-import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, Send } from 'lucide-react'
-import { useLocale } from 'next-intl'
-import Image from 'next/image'
+// Revalidate contact settings every hour (or set to 0 for dynamic)
+export const revalidate = 3600
 
-const content = {
-  tr: {
-    heroTitle: 'Bize Ulaşın',
-    heroSub: 'Eğitimlerimiz hakkında detaylı bilgi almak veya işbirliği fırsatlarını değerlendirmek için bizimle iletişime geçebilirsiniz.',
-    infoTitle: 'İletişim Bilgileri',
-    phone: 'Telefon',
-    email: 'E-Posta',
-    address: 'Adres',
-    addressDetail: '144. no:, İbrikdere, 6. Sk., 41255 Kartepe/Kocaeli',
-    formTitle: 'Mesaj Gönderin',
-    formName: 'Adınız Soyadınız',
-    formEmail: 'E-Posta Adresiniz',
-    formMessage: 'Mesajınız',
-    formPlaceholderName: 'Ad Soyad',
-    formPlaceholderEmail: 'ornek@email.com',
-    formPlaceholderMessage: 'Size nasıl yardımcı olabiliriz?',
-    formBtn: 'Gönder',
-  },
-  en: {
-    heroTitle: 'Contact Us',
-    heroSub: 'You can contact us to get detailed information about our trainings or to evaluate cooperation opportunities.',
-    infoTitle: 'Contact Information',
-    phone: 'Phone',
-    email: 'E-Mail',
-    address: 'Address',
-    addressDetail: '144. no:, İbrikdere, 6. Sk., 41255 Kartepe/Kocaeli',
-    formTitle: 'Send a Message',
-    formName: 'Your Name',
-    formEmail: 'Your E-Mail Address',
-    formMessage: 'Your Message',
-    formPlaceholderName: 'Full Name',
-    formPlaceholderEmail: 'example@email.com',
-    formPlaceholderMessage: 'How can we help you?',
-    formBtn: 'Send',
-  }
-}
+export default async function IletisimPage() {
+  const locale = (await getLocale()) as 'tr' | 'en'
 
-export default function Iletisim() {
-  const locale = useLocale() as 'tr' | 'en'
-  const c = content[locale] ?? content.tr
+  // Fetch site settings from Sanity
+  const siteSettings = await client.fetch(`*[_type == "siteSettings"][0]{
+    phoneNumber,
+    emailAddress
+  }`)
 
-  return (
-    <div className="bg-[var(--color-kea-light)] min-h-screen">
-      {/* Premium Hero Section */}
-      <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 bg-[var(--color-kea-navy)] overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-kea-navy)]/95 to-[var(--color-kea-petrol)]/90 z-10" />
-        <div className="absolute inset-0 bg-[url('/images/contact-building.png')] bg-cover bg-center" />
-        
-        <div className="container mx-auto px-4 md:px-8 relative z-20 text-center text-white">
-          <motion.h1 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-5xl md:text-6xl font-serif font-bold mb-6"
-          >
-            {c.heroTitle}
-          </motion.h1>
-          <div className="w-24 h-1 bg-[var(--color-kea-orange)] mx-auto mb-6" />
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl opacity-80 max-w-2xl mx-auto"
-          >
-            {c.heroSub}
-          </motion.p>
-        </div>
-      </section>
-
-      <div className="container mx-auto px-4 md:px-8 -mt-10 relative z-30 mb-24">
-        <div className="grid md:grid-cols-2 gap-0 max-w-6xl mx-auto bg-white rounded-[2.5rem] shadow-2xl overflow-hidden border border-gray-100">
-          
-          {/* İletişim Bilgileri */}
-          <div className="bg-[var(--color-kea-navy)] p-12 md:p-16 text-white relative overflow-hidden">
-            <div className="absolute inset-0 opacity-10">
-               <Image src="/images/contact-building.png" alt="Background" fill className="object-cover" />
-            </div>
-            <div className="absolute inset-0 bg-[var(--color-kea-navy)]/80 backdrop-blur-sm" />
-            
-            <h2 className="text-3xl font-serif font-bold mb-10 relative z-10">{c.infoTitle}</h2>
-            
-            <div className="space-y-10 relative z-10">
-              <div className="flex items-start gap-6 group">
-                <div className="bg-[var(--color-kea-orange)] w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-transform">
-                  <Phone size={28} />
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg mb-1">{c.phone}</h3>
-                  <p className="opacity-70 text-lg">—</p>
-                </div>
-              </div>
-              
-              <div className="flex items-start gap-6 group">
-                <div className="bg-[var(--color-kea-petrol)] w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-transform">
-                  <Mail size={28} />
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg mb-1">{c.email}</h3>
-                  <p className="opacity-70 text-lg">info@keskinenamelacademy.com.tr</p>
-                </div>
-              </div>
-              
-              <div className="flex items-start gap-6 group">
-                <div className="bg-[var(--color-kea-pink)] w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-transform">
-                  <MapPin size={28} />
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg mb-1">{c.address}</h3>
-                  <p className="opacity-70 text-lg leading-relaxed">
-                    {c.addressDetail}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-16 pt-10 border-t border-white/10 flex gap-4 relative z-10">
-              {['FB', 'IG', 'LI', 'TW'].map((social) => (
-                <div key={social} className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-xs font-bold hover:bg-white hover:text-[var(--color-kea-navy)] transition-all cursor-pointer">
-                  {social}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* İletişim Formu */}
-          <div className="p-12 md:p-16">
-            <h2 className="text-3xl font-serif font-bold text-[var(--color-kea-navy)] mb-8">{c.formTitle}</h2>
-            <form className="space-y-6">
-              <div className="grid sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-gray-700 ml-1">{c.formName}</label>
-                  <input 
-                    type="text" 
-                    className="w-full px-5 py-4 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:ring-4 focus:ring-[var(--color-kea-orange)]/10 focus:border-[var(--color-kea-orange)] transition-all"
-                    placeholder={c.formPlaceholderName}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-gray-700 ml-1">{c.formEmail}</label>
-                  <input 
-                    type="email" 
-                    className="w-full px-5 py-4 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:ring-4 focus:ring-[var(--color-kea-petrol)]/10 focus:border-[var(--color-kea-petrol)] transition-all"
-                    placeholder={c.formPlaceholderEmail}
-                  />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-bold text-gray-700 ml-1">{c.formMessage}</label>
-                <textarea 
-                  rows={5}
-                  className="w-full px-5 py-4 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:ring-4 focus:ring-[var(--color-kea-navy)]/10 focus:border-[var(--color-kea-navy)] transition-all resize-none"
-                  placeholder={c.formPlaceholderMessage}
-                ></textarea>
-              </div>
-              <button 
-                type="button"
-                className="w-full py-5 bg-[var(--color-kea-orange)] hover:bg-[#e67300] text-white font-bold rounded-2xl transition-all hover:scale-[1.02] shadow-xl flex items-center justify-center gap-3"
-              >
-                {c.formBtn} <Send size={20} />
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
+  return <ContactClient locale={locale} contactData={siteSettings} />
 }

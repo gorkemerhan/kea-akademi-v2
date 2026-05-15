@@ -26,9 +26,21 @@ const content = {
   }
 }
 
-export default function Footer() {
+interface ContactData {
+  phoneNumber?: string;
+  emailAddress?: string;
+}
+
+interface FooterProps {
+  contactData?: ContactData | null;
+}
+
+export default function Footer({ contactData }: FooterProps) {
   const locale = useLocale() as 'tr' | 'en'
   const c = content[locale] ?? content.tr
+
+  const displayPhone = contactData?.phoneNumber || '-'
+  const displayEmail = contactData?.emailAddress || 'info@keskinenamelacademy.com.tr'
 
   return (
     <footer className="bg-[var(--color-kea-navy)] text-white/80 py-12 border-t border-white/10">
@@ -53,8 +65,8 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-semibold text-white mb-4">{c.contact}</h3>
             <ul className="space-y-2 text-sm">
-              <li>info@keskinenamelacademy.com.tr</li>
-              <li>-</li>
+              <li>{displayEmail}</li>
+              <li>{displayPhone}</li>
               <li>{c.location}</li>
             </ul>
           </div>
