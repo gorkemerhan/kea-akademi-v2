@@ -45,19 +45,39 @@ export default function FloatingContactForm() {
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Simulate successful form submission
-    setIsSubmitted(true)
-    setTimeout(() => {
-      // Auto close after showing success for a while
-      setIsOpen(false)
-      // Reset state after transition completes
+    setIsSubmitting(true)
+
+    const formDataObj = new FormData()
+    formDataObj.append('form-name', 'floating-contact')
+    formDataObj.append('name', formData.name)
+    // Map email input to 'phone' field name since our html schema uses 'phone' for the floating form, or we can just send it as 'email' and Netlify will capture it dynamically.
+    formDataObj.append('email', formData.email)
+    formDataObj.append('message', formData.message)
+
+    try {
+      await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formDataObj as any).toString()
+      })
+      
+      setIsSubmitted(true)
       setTimeout(() => {
-        setIsSubmitted(false)
-        setFormData({ name: '', email: '', message: '' })
-      }, 500)
-    }, 3000)
+        setIsOpen(false)
+        setTimeout(() => {
+          setIsSubmitted(false)
+          setFormData({ name: '', email: '', message: '' })
+        }, 500)
+      }, 3000)
+    } catch (error) {
+      console.error(error)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   if (pathname === '/iletisim' || pathname === '/contact') return null
@@ -112,11 +132,13 @@ export default function FloatingContactForm() {
                   </p>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form name="floating-contact" method="POST" data-netlify="true" onSubmit={handleSubmit} className="space-y-4">
+                  <input type="hidden" name="form-name" value="floating-contact" />
                   <div className="space-y-1">
                     <label className="text-xs font-bold text-gray-700 ml-1">{c.name}</label>
                     <input 
                       type="text"
+                      name="name"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -129,6 +151,7 @@ export default function FloatingContactForm() {
                     <label className="text-xs font-bold text-gray-700 ml-1">{c.email}</label>
                     <input 
                       type="email"
+                      name="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -140,6 +163,7 @@ export default function FloatingContactForm() {
                   <div className="space-y-1">
                     <label className="text-xs font-bold text-gray-700 ml-1">{c.message}</label>
                     <textarea 
+                      name="message"
                       rows={3}
                       required
                       value={formData.message}
@@ -151,9 +175,10 @@ export default function FloatingContactForm() {
 
                   <button 
                     type="submit"
-                    className="w-full py-3.5 bg-[var(--color-kea-orange)] hover:bg-[#e67300] text-white font-bold text-sm rounded-xl transition-all hover:scale-[1.02] shadow-lg flex items-center justify-center gap-2 mt-2"
+                    disabled={isSubmitting}
+                    className="w-full py-3.5 bg-[var(--color-kea-orange)] hover:bg-[#e67300] text-white font-bold text-sm rounded-xl transition-all hover:scale-[1.02] shadow-lg flex items-center justify-center gap-2 mt-2 disabled:opacity-70 disabled:hover:scale-100"
                   >
-                    {c.submit} <Send size={14} />
+                    {isSubmitting ? 'Gönderiliyor...' : c.submit} <Send size={14} />
                   </button>
                 </form>
               )}

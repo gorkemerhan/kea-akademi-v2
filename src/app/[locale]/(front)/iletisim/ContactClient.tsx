@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Mail, Phone, MapPin, Send } from 'lucide-react'
 import Image from 'next/image'
@@ -53,6 +54,34 @@ interface ContactClientProps {
 
 export default function ContactClient({ locale, contactData }: ContactClientProps) {
   const c = content[locale] ?? content.tr
+
+  const [formStatus, setFormStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setFormStatus('loading')
+    
+    const formData = new FormData(e.currentTarget)
+    // Add the hidden form-name field that Netlify requires for AJAX submissions
+    formData.append('form-name', 'contact-page')
+
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData as any).toString()
+      })
+      
+      if (response.ok) {
+        setFormStatus('success')
+        ;(e.target as HTMLFormElement).reset()
+      } else {
+        setFormStatus('error')
+      }
+    } catch (error) {
+      setFormStatus('error')
+    }
+  }
 
   // Use sanity data if available, otherwise fallback to defaults
   const displayPhone = contactData?.phoneNumber || '—'
@@ -144,12 +173,41 @@ export default function ContactClient({ locale, contactData }: ContactClientProp
           {/* İletişim Formu */}
           <div className="p-12 md:p-16">
             <h2 className="text-3xl font-serif font-bold text-[var(--color-kea-navy)] mb-8">{c.formTitle}</h2>
-            <form className="space-y-6">
-              <div className="grid sm:grid-cols-2 gap-6">
+            
+            {formStatus === 'success' ? (
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="bg-green-50 text-green-700 p-8 rounded-2xl text-center border border-green-100"
+              >
+                <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Send size={24} />
+                </div>
+                <h3 className="text-xl font-bold mb-2">Mesajınız Alındı!</h3>
+                <p>En kısa sürede sizinle iletişime geçeceğiz. İlginiz için teşekkür ederiz.</p>
+                <button 
+                  onClick={() => setFormStatus('idle')}
+                  className="mt-6 px-6 py-2 bg-green-600 text-white rounded-full text-sm font-bold hover:bg-green-700 transition-colors"
+                >
+                  Yeni Mesaj Gönder
+                </button>
+              </motion.div>
+            ) : (
+              <form 
+                name="contact-page" 
+                method="POST" 
+                data-netlify="true" 
+                onSubmit={handleSubmit} 
+                className="space-y-6"
+              >
+                <input type="hidden" name="form-name" value="contact-page" />
+                <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-gray-700 ml-1">{c.formName}</label>
                   <input 
                     type="text" 
+                    name="name"
+                    required
                     className="w-full px-5 py-4 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:ring-4 focus:ring-[var(--color-kea-orange)]/10 focus:border-[var(--color-kea-orange)] transition-all"
                     placeholder={c.formPlaceholderName}
                   />
@@ -158,6 +216,8 @@ export default function ContactClient({ locale, contactData }: ContactClientProp
                   <label className="text-sm font-bold text-gray-700 ml-1">{c.formEmail}</label>
                   <input 
                     type="email" 
+                    name="email"
+                    required
                     className="w-full px-5 py-4 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:ring-4 focus:ring-[var(--color-kea-petrol)]/10 focus:border-[var(--color-kea-petrol)] transition-all"
                     placeholder={c.formPlaceholderEmail}
                   />
@@ -166,18 +226,27 @@ export default function ContactClient({ locale, contactData }: ContactClientProp
               <div className="space-y-2">
                 <label className="text-sm font-bold text-gray-700 ml-1">{c.formMessage}</label>
                 <textarea 
+                  name="message"
+                  required
                   rows={5}
                   className="w-full px-5 py-4 rounded-2xl bg-gray-50 border border-gray-100 focus:outline-none focus:ring-4 focus:ring-[var(--color-kea-navy)]/10 focus:border-[var(--color-kea-navy)] transition-all resize-none"
                   placeholder={c.formPlaceholderMessage}
                 ></textarea>
               </div>
+              
+              {formStatus === 'error' && (
+                <p className="text-red-500 text-sm font-bold">Bir hata oluştu, lütfen daha sonra tekrar deneyin.</p>
+              )}
+
               <button 
-                type="button"
-                className="w-full py-5 bg-[var(--color-kea-orange)] hover:bg-[#e67300] text-white font-bold rounded-2xl transition-all hover:scale-[1.02] shadow-xl flex items-center justify-center gap-3"
+                type="submit"
+                disabled={formStatus === 'loading'}
+                className="w-full py-5 bg-[var(--color-kea-orange)] hover:bg-[#e67300] text-white font-bold rounded-2xl transition-all hover:scale-[1.02] shadow-xl flex items-center justify-center gap-3 disabled:opacity-70 disabled:hover:scale-100"
               >
-                {c.formBtn} <Send size={20} />
+                {formStatus === 'loading' ? 'Gönderiliyor...' : c.formBtn} <Send size={20} />
               </button>
             </form>
+            )}
           </div>
         </div>
       </div>
