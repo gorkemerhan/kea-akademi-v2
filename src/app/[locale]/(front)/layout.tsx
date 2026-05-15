@@ -7,8 +7,40 @@ import { client } from "@/sanity/lib/client";
 import "../../globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://keskinenamelacademy.com'),
   title: "KEA Akademi | Keskin Emaye Akademisi",
-  description: "Türkiye'nin ve dünyanın öncü emaye eğitim akademisi.",
+  description: "Türkiye'nin ve dünyanın öncü emaye eğitim akademisi. Uygulamalı emaye eğitimleri, kurumsal danışmanlık ve sektörel uzmanlık.",
+  keywords: ["emaye", "emaye eğitimi", "enamel academy", "keskin enamel", "emaye kursu", "emaye kaplama", "kurumsal emaye", "emaye sertifikası", "enamel training"],
+  authors: [{ name: "KEA Akademi" }],
+  creator: "KEA Akademi",
+  publisher: "KEA Akademi",
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    alternateLocale: "en_US",
+    url: "https://keskinenamelacademy.com",
+    title: "KEA Akademi | Keskin Emaye Akademisi",
+    description: "Türkiye'nin ve dünyanın öncü emaye eğitim akademisi. Uzman kadromuzla sektöre değer katıyoruz.",
+    siteName: "KEA Akademi",
+    images: [
+      {
+        url: "/images/art-glass-metal-bg.png", // Ana sayfa görselimiz
+        width: 1200,
+        height: 630,
+        alt: "KEA Akademi Emaye Eğitimi",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "KEA Akademi | Keskin Emaye Akademisi",
+    description: "Türkiye'nin ve dünyanın öncü emaye eğitim akademisi.",
+    images: ["/images/art-glass-metal-bg.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default async function FrontLayout({
