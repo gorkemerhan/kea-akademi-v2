@@ -167,7 +167,7 @@ export default function FloatingContactForm() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-3 bg-[var(--color-kea-orange)] hover:bg-[#e67300] text-white px-5 py-3.5 md:px-6 md:py-4 rounded-full font-bold shadow-[0_10px_25px_rgba(245,124,0,0.4)] transition-colors group"
+        className="flex items-center gap-3 bg-[var(--color-kea-orange)] hover:bg-[#e67300] text-white px-5 py-3.5 md:px-6 md:py-4 rounded-full font-bold shadow-[0_8px_40px_rgba(245,124,0,0.15)] hover:shadow-[0_12px_50px_rgba(245,124,0,0.25)] transition-all duration-300 group"
       >
         <div className="relative">
           <MessageCircle size={22} className="transition-transform group-hover:rotate-12" />
