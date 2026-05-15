@@ -66,7 +66,7 @@ export default function ContactClient({ locale, contactData }: ContactClientProp
     formData.append('form-name', 'contact-page')
 
     try {
-      const response = await fetch('/', {
+      const response = await fetch('/__forms.html', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(formData as any).toString()
