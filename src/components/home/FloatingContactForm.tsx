@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { MessageCircle, X, Send, CheckCircle2 } from 'lucide-react'
 import { useLocale } from 'next-intl'
+import { usePathname } from '@/i18n/routing'
 
 const content = {
   tr: {
@@ -38,8 +39,8 @@ const content = {
 
 export default function FloatingContactForm() {
   const locale = useLocale() as 'tr' | 'en'
+  const pathname = usePathname()
   const c = content[locale] ?? content.tr
-
   const [isOpen, setIsOpen] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
@@ -58,6 +59,8 @@ export default function FloatingContactForm() {
       }, 500)
     }, 3000)
   }
+
+  if (pathname === '/iletisim' || pathname === '/contact') return null
 
   return (
     <div className="fixed bottom-5 right-5 md:bottom-8 md:right-8 z-50">

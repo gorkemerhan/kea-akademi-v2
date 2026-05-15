@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Libre_Baskerville } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import FloatingContactForm from "@/components/home/FloatingContactForm";
 import "../../globals.css";
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default function FrontLayout({
       <Navbar />
       <main className="flex-1 flex flex-col">{children}</main>
       <Footer />
+      <FloatingContactForm />
     </>
   );
 }

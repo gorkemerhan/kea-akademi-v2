@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { ArrowRight, BookOpen, Monitor, Award, FlaskConical, Quote } from 'lucide-react'
 import { useLocale } from 'next-intl'
 import Image from 'next/image'
-import FloatingContactForm from '@/components/home/FloatingContactForm'
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -328,9 +327,6 @@ export default function HomeClient({ stats }: { stats: any[] }) {
           </div>
         </div>
       </section>
-
-      {/* Floating Chatbot Contact Form Button */}
-      <FloatingContactForm />
     </div>
   )
 }

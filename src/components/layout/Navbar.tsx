@@ -85,6 +85,21 @@ export default function Navbar() {
     router.replace(pathname, { locale: newLocale })
   }
 
+  const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.includes('#')) {
+      const [path, hash] = href.split('#')
+      if (pathname === path) {
+        e.preventDefault()
+        const element = document.getElementById(hash)
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' })
+          setHoveredItem(null)
+          setIsOpen(false)
+        }
+      }
+    }
+  }
+
   return (
     <motion.header
       initial={{ y: -100 }}
@@ -158,6 +173,7 @@ export default function Navbar() {
                       <Link
                         key={subItem.nameKey}
                         href={subItem.href}
+                        onClick={(e) => handleAnchorClick(e, subItem.href)}
                         className="block px-5 py-3 text-sm text-[var(--color-kea-navy)] hover:bg-[var(--color-kea-light)] hover:text-[var(--color-kea-orange)] transition-colors"
                       >
                         {t(subItem.nameKey)}
@@ -255,7 +271,10 @@ export default function Navbar() {
                         <Link
                           key={subItem.nameKey}
                           href={subItem.href}
-                          onClick={() => setIsOpen(false)}
+                          onClick={(e) => {
+                            setIsOpen(false)
+                            handleAnchorClick(e, subItem.href)
+                          }}
                           className="text-lg text-gray-600 hover:text-[var(--color-kea-orange)]"
                         >
                           {t(subItem.nameKey)}
