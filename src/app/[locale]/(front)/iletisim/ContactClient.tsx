@@ -168,23 +168,23 @@ export default function ContactClient({ locale, contactData }: ContactClientProp
 
             <div className="mt-16 pt-10 border-t border-white/10 flex gap-4 relative z-10">
               {contactData?.instagram && (
-                <a href={contactData.instagram} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[var(--color-kea-navy)] transition-all">
-                  <FaInstagram size={18} />
+                <a href={contactData.instagram} target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[var(--color-kea-navy)] transition-all">
+                  <FaInstagram size={22} />
                 </a>
               )}
               {contactData?.linkedin && (
-                <a href={contactData.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[var(--color-kea-navy)] transition-all">
-                  <FaLinkedin size={18} />
+                <a href={contactData.linkedin} target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[var(--color-kea-navy)] transition-all">
+                  <FaLinkedin size={22} />
                 </a>
               )}
               {contactData?.facebook && (
-                <a href={contactData.facebook} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[var(--color-kea-navy)] transition-all">
-                  <FaFacebook size={18} />
+                <a href={contactData.facebook} target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[var(--color-kea-navy)] transition-all">
+                  <FaFacebook size={22} />
                 </a>
               )}
               {contactData?.youtube && (
-                <a href={contactData.youtube} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[var(--color-kea-navy)] transition-all">
-                  <FaYoutube size={18} />
+                <a href={contactData.youtube} target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[var(--color-kea-navy)] transition-all">
+                  <FaYoutube size={22} />
                 </a>
               )}
               {/* Eski Statik Linkler (Eğer Sanity'den gelmezse diye boş bırakmıyoruz, veya tamamen silebiliriz. Tamamen Sanity'e bağladığımız için gizliyoruz) */}

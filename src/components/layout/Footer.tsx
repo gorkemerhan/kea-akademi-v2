@@ -81,22 +81,22 @@ export default function Footer({ contactData }: FooterProps) {
           <div className="flex gap-4">
             {contactData?.instagram && (
               <a href={contactData.instagram} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-[var(--color-kea-orange)] transition-colors">
-                <FaInstagram size={20} />
+                <FaInstagram size={26} />
               </a>
             )}
             {contactData?.linkedin && (
               <a href={contactData.linkedin} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-[var(--color-kea-orange)] transition-colors">
-                <FaLinkedin size={20} />
+                <FaLinkedin size={26} />
               </a>
             )}
             {contactData?.facebook && (
               <a href={contactData.facebook} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-[var(--color-kea-orange)] transition-colors">
-                <FaFacebook size={20} />
+                <FaFacebook size={26} />
               </a>
             )}
             {contactData?.youtube && (
               <a href={contactData.youtube} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-[var(--color-kea-orange)] transition-colors">
-                <FaYoutube size={20} />
+                <FaYoutube size={26} />
               </a>
             )}
           </div>
