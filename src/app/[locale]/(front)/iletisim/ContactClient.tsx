@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Mail, Phone, MapPin, Send } from 'lucide-react'
+import { FaInstagram, FaLinkedin, FaFacebook, FaYoutube } from 'react-icons/fa6'
 import Image from 'next/image'
 
 const content = {
@@ -45,6 +46,10 @@ const content = {
 interface ContactData {
   phoneNumber?: string;
   emailAddress?: string;
+  instagram?: string;
+  linkedin?: string;
+  facebook?: string;
+  youtube?: string;
 }
 
 interface ContactClientProps {
@@ -162,11 +167,30 @@ export default function ContactClient({ locale, contactData }: ContactClientProp
             </div>
 
             <div className="mt-16 pt-10 border-t border-white/10 flex gap-4 relative z-10">
-              {['FB', 'IG', 'LI', 'TW'].map((social) => (
-                <div key={social} className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-xs font-bold hover:bg-white hover:text-[var(--color-kea-navy)] transition-all cursor-pointer">
-                  {social}
-                </div>
-              ))}
+              {contactData?.instagram && (
+                <a href={contactData.instagram} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[var(--color-kea-navy)] transition-all">
+                  <FaInstagram size={18} />
+                </a>
+              )}
+              {contactData?.linkedin && (
+                <a href={contactData.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[var(--color-kea-navy)] transition-all">
+                  <FaLinkedin size={18} />
+                </a>
+              )}
+              {contactData?.facebook && (
+                <a href={contactData.facebook} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[var(--color-kea-navy)] transition-all">
+                  <FaFacebook size={18} />
+                </a>
+              )}
+              {contactData?.youtube && (
+                <a href={contactData.youtube} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[var(--color-kea-navy)] transition-all">
+                  <FaYoutube size={18} />
+                </a>
+              )}
+              {/* Eski Statik Linkler (Eğer Sanity'den gelmezse diye boş bırakmıyoruz, veya tamamen silebiliriz. Tamamen Sanity'e bağladığımız için gizliyoruz) */}
+              {!contactData?.instagram && !contactData?.linkedin && !contactData?.facebook && !contactData?.youtube && (
+                <p className="text-white/50 text-sm italic">Sosyal medya hesapları yakında eklenecektir.</p>
+              )}
             </div>
           </div>
 

@@ -50,7 +50,11 @@ export default async function FrontLayout({
 }>) {
   const siteSettings = await client.fetch(`*[_type == "siteSettings"][0]{
     phoneNumber,
-    emailAddress
+    emailAddress,
+    instagram,
+    linkedin,
+    facebook,
+    youtube
   }`);
 
   return (

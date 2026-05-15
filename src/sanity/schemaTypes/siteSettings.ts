@@ -17,5 +17,29 @@ export default defineType({
       type: 'string',
       description: 'Sitenin iletişim kısmında ve alt kısmında (footer) görünecek olan e-posta adresi.',
     }),
+    defineField({
+      name: 'instagram',
+      title: 'Instagram Linki',
+      type: 'url',
+      description: 'Örn: https://instagram.com/hesapadi',
+    }),
+    defineField({
+      name: 'linkedin',
+      title: 'LinkedIn Linki',
+      type: 'url',
+      description: 'Örn: https://linkedin.com/company/hesapadi',
+    }),
+    defineField({
+      name: 'facebook',
+      title: 'Facebook Linki',
+      type: 'url',
+      description: 'Örn: https://facebook.com/hesapadi',
+    }),
+    defineField({
+      name: 'youtube',
+      title: 'YouTube Linki',
+      type: 'url',
+      description: 'Örn: https://youtube.com/@hesapadi',
+    }),
   ],
 })

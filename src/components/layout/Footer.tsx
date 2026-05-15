@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useLocale } from 'next-intl'
+import { FaInstagram, FaLinkedin, FaFacebook, FaYoutube } from 'react-icons/fa6'
 
 const content = {
   tr: {
@@ -29,6 +30,10 @@ const content = {
 interface ContactData {
   phoneNumber?: string;
   emailAddress?: string;
+  instagram?: string;
+  linkedin?: string;
+  facebook?: string;
+  youtube?: string;
 }
 
 interface FooterProps {
@@ -71,8 +76,30 @@ export default function Footer({ contactData }: FooterProps) {
             </ul>
           </div>
         </div>
-        <div className="pt-8 border-t border-white/10 text-sm text-center flex flex-col md:flex-row justify-between items-center gap-4">
-          <p>&copy; {new Date().getFullYear()} {c.copyright}</p>
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-sm">&copy; {new Date().getFullYear()} {c.copyright}</p>
+          <div className="flex gap-4">
+            {contactData?.instagram && (
+              <a href={contactData.instagram} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-[var(--color-kea-orange)] transition-colors">
+                <FaInstagram size={20} />
+              </a>
+            )}
+            {contactData?.linkedin && (
+              <a href={contactData.linkedin} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-[var(--color-kea-orange)] transition-colors">
+                <FaLinkedin size={20} />
+              </a>
+            )}
+            {contactData?.facebook && (
+              <a href={contactData.facebook} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-[var(--color-kea-orange)] transition-colors">
+                <FaFacebook size={20} />
+              </a>
+            )}
+            {contactData?.youtube && (
+              <a href={contactData.youtube} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-[var(--color-kea-orange)] transition-colors">
+                <FaYoutube size={20} />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </footer>
