@@ -57,7 +57,7 @@ export default async function FrontLayout({
     linkedin,
     facebook,
     youtube
-  }`);
+  }`, {}, { next: { revalidate: 60 } });
 
   return (
     <>
