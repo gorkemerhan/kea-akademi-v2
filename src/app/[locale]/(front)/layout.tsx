@@ -6,6 +6,8 @@ import FloatingContactForm from "@/components/home/FloatingContactForm";
 import { client } from "@/sanity/lib/client";
 import "../../globals.css";
 
+export const revalidate = 60; // 60 saniyede bir Sanity verilerini yenile
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://keskinenamelacademy.com'),
   title: "KEA Akademi | Keskin Emaye Akademisi",
