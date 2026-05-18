@@ -137,7 +137,7 @@ export default function ContactClient({ locale, contactData }: ContactClientProp
                 <div className="bg-[var(--color-kea-orange)] w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-transform">
                   <Phone size={28} />
                 </div>
-                <div>
+                <div className="flex-1 min-w-0">
                   <h3 className="font-bold text-lg mb-1">{c.phone}</h3>
                   <p className="opacity-70 text-lg">{displayPhone}</p>
                 </div>
@@ -147,9 +147,9 @@ export default function ContactClient({ locale, contactData }: ContactClientProp
                 <div className="bg-[var(--color-kea-petrol)] w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-transform">
                   <Mail size={28} />
                 </div>
-                <div>
+                <div className="flex-1 min-w-0">
                   <h3 className="font-bold text-lg mb-1">{c.email}</h3>
-                  <p className="opacity-70 text-lg">{displayEmail}</p>
+                  <p className="opacity-70 text-lg break-all">{displayEmail}</p>
                 </div>
               </div>
               
@@ -157,7 +157,7 @@ export default function ContactClient({ locale, contactData }: ContactClientProp
                 <div className="bg-[var(--color-kea-pink)] w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-transform">
                   <MapPin size={28} />
                 </div>
-                <div>
+                <div className="flex-1 min-w-0">
                   <h3 className="font-bold text-lg mb-1">{c.address}</h3>
                   <p className="opacity-70 text-lg leading-relaxed">
                     {c.addressDetail}
