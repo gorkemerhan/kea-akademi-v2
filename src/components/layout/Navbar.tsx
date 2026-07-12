@@ -28,6 +28,7 @@ const navLinks = [
     ]
   },
   { nameKey: 'courses', href: '/egitimler' },
+  { nameKey: 'model_fabrika', href: '/model-fabrika' },
   { nameKey: 'universities', href: '/universiteler' },
   { nameKey: 'organization', href: '/organizasyon' },
   { nameKey: 'contact', href: '/iletisim' },
@@ -45,6 +46,7 @@ const labels: Record<string, Record<string, string>> = {
     overview_sector: 'Sektör Bilgileri',
     overview_world: 'Dünyada Emaye',
     courses: 'Eğitim Programlarımız',
+    model_fabrika: 'Model Fabrika',
     universities: 'Üniversiteler',
     organization: 'Organizasyon Şeması ve Tüzük',
     apply: 'Uygula',
@@ -61,6 +63,7 @@ const labels: Record<string, Record<string, string>> = {
     overview_sector: 'Sector Information',
     overview_world: 'Enamel in the World',
     courses: 'Courses',
+    model_fabrika: 'Model Factory',
     universities: 'Universities',
     organization: 'Organization Chart & Rules',
     apply: 'Apply',

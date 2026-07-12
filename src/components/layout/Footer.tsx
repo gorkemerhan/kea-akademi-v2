@@ -10,6 +10,7 @@ const content = {
     quickMenu: 'Hızlı Menü',
     about: 'Hakkımızda',
     courses: 'Eğitim Programlarımız',
+    model_fabrika: 'Model Fabrika',
     universities: 'Üniversite İşbirlikleri',
     organization: 'Organizasyon Şeması ve Tüzük',
     contact: 'İletişim',
@@ -21,6 +22,7 @@ const content = {
     quickMenu: 'Quick Menu',
     about: 'About Us',
     courses: 'Courses',
+    model_fabrika: 'Model Factory',
     universities: 'University Collaborations',
     organization: 'Organization Chart & Rules',
     contact: 'Contact',
@@ -66,6 +68,7 @@ export default function Footer({ contactData }: FooterProps) {
             <ul className="space-y-2 text-sm">
               <li><Link href="/hakkimizda" className="hover:text-[var(--color-kea-orange)] transition-colors">{c.about}</Link></li>
               <li><Link href="/egitimler" className="hover:text-[var(--color-kea-orange)] transition-colors">{c.courses}</Link></li>
+              <li><Link href="/model-fabrika" className="hover:text-[var(--color-kea-orange)] transition-colors">{c.model_fabrika}</Link></li>
               <li><Link href="/universiteler" className="hover:text-[var(--color-kea-orange)] transition-colors">{c.universities}</Link></li>
               <li><Link href="/organizasyon" className="hover:text-[var(--color-kea-orange)] transition-colors">{c.organization}</Link></li>
             </ul>
