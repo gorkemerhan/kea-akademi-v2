@@ -131,14 +131,16 @@ export default function EgitimlerClient({ courses }: EgitimlerClientProps) {
             {c.heroSub}
           </motion.p>
           {(c as any).heroDesc && (
-            <motion.p 
+            <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-base text-white/70 max-w-3xl mx-auto whitespace-pre-line leading-relaxed"
+              className="text-base text-white/70 max-w-3xl mx-auto leading-relaxed space-y-4"
             >
-              {(c as any).heroDesc}
-            </motion.p>
+              {((c as any).heroDesc as string).split('\n').filter((t: string) => t.trim() !== '').map((paragraph: string, idx: number) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </motion.div>
           )}
         </div>
       </section>
@@ -246,9 +248,11 @@ export default function EgitimlerClient({ courses }: EgitimlerClientProps) {
                     <IconComponent size={28} />
                   </div>
                   <h3 className="text-xl font-bold text-[var(--color-kea-navy)] mb-4">{mod.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed mb-4 whitespace-pre-line">
-                    {mod.desc}
-                  </p>
+                  <div className="text-gray-600 text-sm leading-relaxed mb-4 space-y-1.5">
+                    {mod.desc.split('\n').filter((t: string) => t.trim() !== '').map((paragraph: string, idx: number) => (
+                      <p key={idx}>{paragraph}</p>
+                    ))}
+                  </div>
                 </motion.div>
               )
             })}

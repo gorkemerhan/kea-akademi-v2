@@ -83,9 +83,11 @@ export default function Hakkimizda() {
                 <h2 className="text-4xl font-serif font-bold text-[var(--color-kea-navy)]">{c.heroTitle}</h2>
               </div>
               <div className="w-20 h-1 bg-[var(--color-kea-orange)] mb-8" />
-              <p className="text-lg text-gray-700 leading-relaxed border-l-4 border-[var(--color-kea-light)] pl-8 whitespace-pre-line">
-                {c.mainText}
-              </p>
+              <div className="text-lg text-gray-700 leading-relaxed border-l-4 border-[var(--color-kea-light)] pl-8 space-y-4">
+                {c.mainText.split('\n').filter((t: string) => t.trim() !== '').map((paragraph: string, idx: number) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
             </motion.div>
             <motion.div 
               {...fadeInUp}

@@ -72,14 +72,16 @@ export default function UniversitelerClient({ universities: dynamicUniversities 
             {c.heroTitle}
           </motion.h1>
           <div className="w-24 h-1 bg-[var(--color-kea-orange)] mx-auto mb-8" />
-          <motion.p 
+          <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl md:text-2xl text-white/90 max-w-4xl mx-auto leading-relaxed font-medium whitespace-pre-line"
+            className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto leading-relaxed font-light space-y-4 text-justify md:text-center"
           >
-            {c.heroSub}
-          </motion.p>
+            {c.heroSub.split('\n').filter((t: string) => t.trim() !== '').map((paragraph: string, idx: number) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
+          </motion.div>
         </div>
       </section>
 

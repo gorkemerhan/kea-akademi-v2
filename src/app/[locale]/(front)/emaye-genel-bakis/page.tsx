@@ -160,9 +160,11 @@ export default function EmayeGenelBakis() {
                   <div className="w-20 h-1 bg-[var(--color-kea-green)] mt-2" />
                 </div>
               </div>
-              <p className="text-lg text-white/95 leading-relaxed font-light whitespace-pre-line">
-                {c.sectorText}
-              </p>
+              <div className="text-lg text-white/95 leading-relaxed font-light space-y-4">
+                {c.sectorText.split('\n').filter((t: string) => t.trim() !== '').map((paragraph: string, idx: number) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
             </div>
           </motion.div>
 
@@ -191,9 +193,11 @@ export default function EmayeGenelBakis() {
                   <div className="w-20 h-1 bg-[var(--color-kea-pink)] mt-2" />
                 </div>
               </div>
-              <p className="text-lg text-white/95 leading-relaxed font-light whitespace-pre-line">
-                {c.worldText}
-              </p>
+              <div className="text-lg text-white/95 leading-relaxed font-light space-y-4">
+                {c.worldText.split('\n').filter((t: string) => t.trim() !== '').map((paragraph: string, idx: number) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
             </div>
           </motion.div>
 
