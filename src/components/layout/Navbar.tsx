@@ -46,7 +46,7 @@ const labels: Record<string, Record<string, string>> = {
     overview_world: 'Dünyada Emaye',
     courses: 'Eğitim Programlarımız',
     universities: 'Üniversiteler',
-    organization: 'Organizasyon',
+    organization: 'Organizasyon Şeması ve Tüzük',
     apply: 'Uygula',
     contact: 'İletişim',
   },
@@ -62,7 +62,7 @@ const labels: Record<string, Record<string, string>> = {
     overview_world: 'Enamel in the World',
     courses: 'Courses',
     universities: 'Universities',
-    organization: 'Organization',
+    organization: 'Organization Chart & Rules',
     apply: 'Apply',
     contact: 'Contact',
   }
