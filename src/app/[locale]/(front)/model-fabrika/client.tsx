@@ -153,24 +153,24 @@ export default function ModelFabrikaClient() {
       </section>
 
       {/* 2. Philosophy Quote Section */}
-      <section className="py-20 md:py-32 bg-[var(--color-kea-light)]">
+      <section className="py-12 md:py-16 bg-[var(--color-kea-light)] relative z-20">
         <div className="container mx-auto px-4 md:px-8">
           <motion.div 
             {...fadeInUp}
             className="max-w-4xl mx-auto text-center"
           >
-            <h2 className="text-2xl md:text-3xl font-bold text-[var(--color-kea-petrol)] mb-8 tracking-widest uppercase text-sm">
+            <h2 className="text-xl md:text-2xl font-bold text-[var(--color-kea-petrol)] mb-6 tracking-widest uppercase text-sm">
               {isTr ? '• KEA Eğitim Felsefesi •' : '• KEA Training Philosophy •'}
             </h2>
             
-            <div className="relative">
-              <span className="absolute -top-12 -left-8 text-8xl text-[var(--color-kea-orange)]/20 font-serif">"</span>
-              <p className="text-3xl md:text-5xl font-serif font-bold text-[var(--color-kea-navy)] leading-tight italic relative z-10">
+            <div className="relative inline-block">
+              <span className="absolute -top-8 -left-6 md:-left-10 text-6xl md:text-7xl text-[var(--color-kea-orange)]/20 font-serif leading-none">"</span>
+              <p className="text-2xl md:text-3xl font-serif font-bold text-[var(--color-kea-navy)] leading-snug italic relative z-10 px-4 md:px-8">
                 {isTr 
                   ? 'Bilgiyi öğrenmek yeterli değildir. Bilgiyi uygulayabilmek, analiz edebilmek ve geliştirebilmek gerçek uzmanlığı oluşturur.'
                   : 'Learning knowledge is not enough. Being able to apply, analyze, and develop knowledge creates true expertise.'}
               </p>
-              <span className="absolute -bottom-24 -right-8 text-8xl text-[var(--color-kea-orange)]/20 font-serif">"</span>
+              <span className="absolute -bottom-10 -right-4 md:-right-6 text-6xl md:text-7xl text-[var(--color-kea-orange)]/20 font-serif leading-none">"</span>
             </div>
           </motion.div>
         </div>
