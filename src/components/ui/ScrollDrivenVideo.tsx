@@ -53,7 +53,7 @@ export default function ScrollDrivenVideo({ src, heightMultiplier = 3 }: ScrollD
           <video
             ref={videoRef}
             src={src}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
             muted
             playsInline
             preload="auto"
