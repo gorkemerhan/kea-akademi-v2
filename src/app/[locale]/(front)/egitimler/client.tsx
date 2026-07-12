@@ -201,19 +201,12 @@ export default function EgitimlerClient({ courses }: EgitimlerClientProps) {
                     className={`object-cover transition-transform duration-700 md:group-hover:scale-110 ${isActive ? 'scale-110' : ''}`}
                   />
                 )}
-                {/* Overlay to darken image on hover or tap */}
-                <div className={`absolute inset-0 transition-colors duration-500 z-0 md:bg-[var(--color-kea-navy)]/0 md:group-hover:bg-[var(--color-kea-navy)]/85 ${isActive ? 'bg-[var(--color-kea-navy)]/85' : 'bg-[var(--color-kea-navy)]/0'}`} />
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-kea-navy)] via-[var(--color-kea-navy)]/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-kea-navy)] via-[var(--color-kea-navy)]/40 to-transparent" />
                 
                 <div className="absolute inset-0 p-10 flex flex-col justify-end text-white pointer-events-none relative z-10">
-                  <h3 className={`text-2xl font-bold mb-4 transform md:translate-y-0 md:group-hover:-translate-y-2 transition-transform duration-300 ${isActive ? '-translate-y-2' : 'translate-y-0'}`}>
+                  <h3 className="text-2xl font-bold mb-4">
                     {course.title?.[locale] || course.title?.tr || course.title}
                   </h3>
-                  <div className={`overflow-hidden transition-all duration-500 md:h-0 md:group-hover:h-auto md:opacity-0 md:group-hover:opacity-100 ${isActive ? 'h-auto opacity-100' : 'h-0 opacity-0'}`}>
-                    <p className="text-white/80 text-sm leading-relaxed mb-6">
-                      {course.content?.[locale] || course.content?.tr || course.content}
-                    </p>
-                  </div>
                 </div>
               </div>
             </motion.div>
