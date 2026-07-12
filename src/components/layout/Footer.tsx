@@ -9,7 +9,7 @@ const content = {
     desc: "Türkiye'nin ve dünyanın öncü emaye eğitim akademisi. Uygulamalı eğitim modelleri ve güçlü üniversite işbirlikleriyle sektöre yön veriyoruz.",
     quickMenu: 'Hızlı Menü',
     about: 'Hakkımızda',
-    courses: 'Eğitimler',
+    courses: 'Eğitim Programlarımız',
     universities: 'Üniversite İşbirlikleri',
     contact: 'İletişim',
     location: '144. no:, İbrikdere, 6. Sk., 41255 Kartepe/Kocaeli',

@@ -43,7 +43,7 @@ const labels: Record<string, Record<string, string>> = {
     overview_about: 'Emaye Nedir',
     overview_sector: 'Sektör Bilgileri',
     overview_world: 'Dünyada Emaye',
-    courses: 'Eğitimler',
+    courses: 'Eğitim Programlarımız',
     universities: 'Üniversiteler',
     apply: 'Uygula',
     contact: 'İletişim',

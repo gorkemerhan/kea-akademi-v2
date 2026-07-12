@@ -16,11 +16,17 @@ const content = {
   tr: {
     heroTitle: 'Hakkımızda',
     heroSub: 'Sektördeki 45 yıllık tecrübemizi akademik derinlik ve modern eğitim teknikleriyle harmanlıyoruz.',
-    mainText: 'Keskin Emaye Akademisi (KEA), emaye sektöründeki teknik eğitim ve uzmanlık ihtiyacını karşılamak amacıyla, Kocaeli merkezli eğitim platformudur. Başta Sakarya Üniversitesi olmak üzere önde gelen üniversiteler ve sektörün duayen isimleriyle yapılan iş birliği protokolleri, model fabrika tesisi ile sektör paydaşlarına ve öğrencilere emaye teknolojileri konusunda teorik ve pratiği birleştiren eğitimler sunmaktadır.',
+    mainText: `Keskin EMAYE Akademisi (KEA), emaye teknolojileri alanında eğitim, araştırma ve uygulamayı bir araya getiren uluslararası bir bilgi ve gelişim merkezidir.
+
+Keskin Kimya’nın kırk yılı aşkın endüstriyel deneyiminden güç alan Akademimiz; emaye teknolojileri, frit üretimi, yüzey kaplama, kalite sistemleri ve sürdürülebilir üretim alanlarında bilgi üretmeyi, paylaşmayı ve yeni nesil uzmanlar yetiştirmeyi amaçlamaktadır.
+
+Üniversiteler, sanayi kuruluşları ve araştırma merkezleriyle kurduğumuz iş birlikleri sayesinde teorik bilgi ile uygulamalı deneyimi buluşturuyor; sektörün ihtiyaç duyduğu nitelikli insan kaynağının gelişimine katkı sağlıyoruz.
+
+Keskin EMAYE Akademisi, emaye sektörünün bilgi merkezi olma hedefiyle geleceği şekillendiriyor.`,
     missionTitle: 'Misyonumuz',
-    missionText: 'Akademinin temel varlık sebebi, emaye kimyası ve frit teknolojileri gibi teknik alanlarda uzmanlaşmış nitelikli insan kaynağı yetiştirerek sektördeki üretim kalitesini ve verimliliğini bilimsel temellere dayandırmaktır. Bu doğrultuda Üniversitelerle ile kurulan aktif iş birliği sayesinde akademik bilgi birikimi endüstriyel pratikle birleştirilmekte ve sektör paydaşlarının uzmanlık seviyeleri uluslararası standartlara taşınmaktadır.',
+    missionText: 'Emaye teknolojileri alanında bilgiyi üretmek, yaymak ve sektörün geleceğine yön verecek yetkinlikleri geliştirmek.',
     visionTitle: 'Vizyonumuz',
-    visionText: 'Keskin Emaye Akademisi, Dünyada emaye teknolojileri üzerine eğitim veren ve bu alanda dünya çapında referans kabul edilen ilk ve tek eğitim ekosistemi haline gelmeyi hedeflemektedir. Sektörel inovasyonu akademik disiplinle destekleyerek emaye dünyasının geleceğine yön veren bir bilgi merkezi olma vizyonuyla hareket eden akademi, sektörün en güçlü teknik eğitim altyapısını temsil etmektedir.',
+    visionText: 'Türkiye’yi emaye teknolojilerinde küresel bir bilgi merkezi haline getirmek.',
   },
   en: {
     heroTitle: 'About Us',
@@ -77,7 +83,7 @@ export default function Hakkimizda() {
                 <h2 className="text-4xl font-serif font-bold text-[var(--color-kea-navy)]">{c.heroTitle}</h2>
               </div>
               <div className="w-20 h-1 bg-[var(--color-kea-orange)] mb-8" />
-              <p className="text-lg text-gray-700 leading-relaxed border-l-4 border-[var(--color-kea-light)] pl-8">
+              <p className="text-lg text-gray-700 leading-relaxed border-l-4 border-[var(--color-kea-light)] pl-8 whitespace-pre-line">
                 {c.mainText}
               </p>
             </motion.div>

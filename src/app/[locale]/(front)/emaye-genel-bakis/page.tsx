@@ -19,9 +19,12 @@ const content = {
     artTitle: 'Cam ve Metalin Sanatı',
     artText: 'Emayeleme süreci, camın (emaye friti) ve metalin mükemmel uyumunu temsil eder. Metale özgü yapısal güç ile camın pürüzsüz, hijyenik ve dayanıklı yüzeyi, fırınlama aşamasında moleküler düzeyde birleşerek tek bir gövde haline gelir. Bu benzersiz bağ, mutfak gereçlerinden beyaz eşyaya, mimari panellerden endüstriyel tanklara kadar geniş bir yelpazede yüksek performanslı çözümler sunar.',
     sectorTitle: 'Sektör Bilgileri',
-    sectorText: 'Endüstriyel üretimde emaye; beyaz eşya grubundan mimari panellere, endüstriyel mutfak ekipmanlarından enerji sistemlerine kadar çok geniş bir yelpazede stratejik öneme sahiptir. Isı direnci, hijyenik yüzey yapısı ve korozyon engelleme özellikleriyle otomotiv ve inşaat gibi lokomotif sektörlerin vazgeçilmez bir parçasıdır. Sektörel bilgi birikimimiz, bu geniş kullanım alanındaki tüm prosesleri kapsayacak şekilde yapılandırılmıştır.',
+    sectorText: `Emaye teknolojileri; malzeme bilimi, yüzey mühendisliği ve sürdürülebilir üretimin buluştuğu stratejik bir uzmanlık alanıdır. Beyaz eşyadan enerji sistemlerine kadar geniş bir kullanım alanına sahip olan emaye, dayanıklılık, hijyen ve çevresel performans özellikleriyle modern endüstrinin vazgeçilmez malzemelerinden biridir.
+Keskin EMAYE Akademisi, sektörel bilgi birikimini bilimsel yaklaşımla birleştirerek eğitim, araştırma ve uygulama faaliyetleri yürütmekte; emaye teknolojilerinin gelişimine ve uluslararası bilgi paylaşımına katkı sağlamaktadır.`,
     worldTitle: 'Dünyada Emaye Kullanımı',
-    worldText: 'Global pazarda emaye kullanımı, sürdürülebilirlik ve çevre dostu üretim trendleriyle birlikte her geçen gün ivme kazanmaktadır. %100 geri dönüştürülebilir yapısı ve uzun ömürlü kullanım sunması, dünya standartlarındaki üretim tesislerinin emayeyi öncelikli tercih haline getirmesini sağlamıştır. Akademimiz, dünyadaki bu teknolojik gelişmeleri ve modern uygulama tekniklerini (elektrostatik sistemler, Datapaq optimizasyonları vb.) yerel üretim sahalarına entegre ederek küresel rekabet gücünü artırmayı amaçlar.',
+    worldText: `Emaye, günümüz endüstrisinde yalnızca bir kaplama malzemesi değil; dayanıklılık, hijyen, estetik ve sürdürülebilirliği bir araya getiren stratejik bir yüzey mühendisliği teknolojisidir.
+Beyaz eşya, enerji sistemleri, mimari uygulamalar, ulaşım, gıda ekipmanları ve endüstriyel üretim alanlarında milyonlarca ürünün performansını artıran emaye teknolojileri, dünya genelinde gelişmiş üretim sistemlerinin önemli bir parçası haline gelmiştir.
+Artan kalite beklentileri, çevresel sorumluluklar ve teknolojik dönüşüm, sektörde sürekli bilgi üretimini ve uzmanlaşmayı gerekli kılmaktadır. Keskin EMAYE Akademisi, küresel gelişmeleri takip eden, bilimsel bilgi ile endüstriyel uygulamaları birleştiren ve emaye teknolojilerinin geleceğine katkı sağlayan uluslararası bir öğrenme ve iş birliği platformu olarak faaliyet göstermektedir.`,
   },
   en: {
     heroTitle: 'What is Enamel?',
@@ -157,7 +160,7 @@ export default function EmayeGenelBakis() {
                   <div className="w-20 h-1 bg-[var(--color-kea-green)] mt-2" />
                 </div>
               </div>
-              <p className="text-lg text-white/95 leading-relaxed font-light">
+              <p className="text-lg text-white/95 leading-relaxed font-light whitespace-pre-line">
                 {c.sectorText}
               </p>
             </div>
@@ -188,7 +191,7 @@ export default function EmayeGenelBakis() {
                   <div className="w-20 h-1 bg-[var(--color-kea-pink)] mt-2" />
                 </div>
               </div>
-              <p className="text-lg text-white/95 leading-relaxed font-light">
+              <p className="text-lg text-white/95 leading-relaxed font-light whitespace-pre-line">
                 {c.worldText}
               </p>
             </div>

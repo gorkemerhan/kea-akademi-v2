@@ -16,36 +16,38 @@ const fadeInUp = {
 
 const staticContent = {
   tr: {
-    heroTitle: 'Eğitimlerimiz',
-    heroSub: 'Teorik bilgiyi model fabrika uygulamalarıyla birleştiren uzmanlık programları.',
+    heroTitle: 'Eğitim Programlarımız',
+    heroSub: 'Bilgiyi Uygulamaya Dönüştüren Eğitim Modeli',
+    heroDesc: `Keskin EMAYE Akademisi’nde eğitim, yalnızca teorik bilgi aktarımından ibaret değildir. Programlarımız; gerçek üretim süreçleri, laboratuvar uygulamaları, vaka çalışmaları ve kontrollü hata senaryoları ile desteklenerek katılımcıların analiz etme, problem çözme ve karar verme becerilerini geliştirmeyi hedefler.
+Eğitimlerimiz, emaye teknolojileri alanında uluslararası standartlarda bilgi ve uygulama yetkinliği kazandırmak amacıyla tasarlanmıştır.`,
     coursesTitle: 'Eğitim Programlarımız',
-    modulesTitle: 'Eğitim Modelleri',
+    modulesTitle: 'KEA Eğitim Metodolojisi',
     ctaTitle: 'Eğitim Programlarımıza Katılmak İster Misiniz?',
     ctaBtn: 'Hemen Başvurun',
     staticModels: [
       {
         icon: BookOpen,
         color: 'var(--color-kea-petrol)',
-        title: 'Teorik Akademi',
-        desc: 'Mühendislik disipliniyle hazırlanan, emaye teknolojisinin bilimsel temellerini aktaran teknik müfredat.',
+        title: '1. Teorik Eğitim',
+        desc: 'Bilimsel temellerin ve proses bilgilerinin aktarıldığı eğitim aşamasıdır.\n• Emaye Kimyası\n• Frit Teknolojileri\n• Hammadde Bilgisi\n• Yüzey Hazırlama\n• Kaplama Teknolojileri\n• Pişirme Sistemleri\n• Kalite Kontrol ve Test Metotları.',
       },
       {
         icon: FlaskConical,
         color: 'var(--color-kea-orange)',
-        title: 'Model Fabrika Uygulaması',
-        desc: 'Üretim sahasında, bizzat cihaz başında gerçekleştirilen pratik eğitimler ve proses simülasyonları.',
+        title: '2. Demonstrasyon',
+        desc: 'Uzman eğitmenler tarafından gerçek ekipmanlar üzerinde uygulamalı gösterimler yapılır.\n• Emaye hazırlama\n• Viskozite ve yoğunluk ölçümleri\n• Kaplama uygulamaları\n• Fırın operasyonları\n• Kalite kontrol testleri.',
       },
       {
         icon: Microscope,
         color: 'var(--color-kea-pink)',
-        title: 'Hata Atlası Analizi',
-        desc: 'Üretim kusurlarının (siyah nokta, iğne deliği, balık pulu vb.) dijital mikroskopi ile laboratuvar ortamında teşhisi.',
+        title: '3. Uygulamalı Eğitim',
+        desc: 'Katılımcılar üretim ve laboratuvar ekipmanlarını kullanarak uygulama yapar.\n• Kaplama uygulamaları\n• Pişirme çalışmaları\n• Numune hazırlama\n• Kalite ölçümleri\n• Proses optimizasyonu.',
       },
       {
         icon: Activity,
         color: '#7c3aed',
-        title: 'İleri Ölçüm Teknolojileri',
-        desc: 'Datapaq fırın içi sıcaklık haritalama ve reolojik ölçüm ekipmanlarıyla sistem performans analizleri.',
+        title: '4. Vaka Analizi (Case Studies)',
+        desc: 'Gerçek üretim problemleri ve müşteri uygulamaları üzerinden teknik değerlendirmeler gerçekleştirilir.\n• Kalite problemleri\n• Müşteri şikayetleri\n• Proses iyileştirme projeleri\n• Başarılı uygulama örnekleri.',
       },
     ]
   },
@@ -124,10 +126,20 @@ export default function EgitimlerClient({ courses }: EgitimlerClientProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl text-white/80 max-w-2xl mx-auto"
+            className="text-xl text-white/90 max-w-2xl mx-auto mb-4 font-medium"
           >
             {c.heroSub}
           </motion.p>
+          {(c as any).heroDesc && (
+            <motion.p 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="text-base text-white/70 max-w-3xl mx-auto whitespace-pre-line leading-relaxed"
+            >
+              {(c as any).heroDesc}
+            </motion.p>
+          )}
         </div>
       </section>
 
@@ -234,7 +246,7 @@ export default function EgitimlerClient({ courses }: EgitimlerClientProps) {
                     <IconComponent size={28} />
                   </div>
                   <h3 className="text-xl font-bold text-[var(--color-kea-navy)] mb-4">{mod.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed mb-4">
+                  <p className="text-gray-600 text-sm leading-relaxed mb-4 whitespace-pre-line">
                     {mod.desc}
                   </p>
                 </motion.div>

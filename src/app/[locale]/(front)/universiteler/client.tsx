@@ -15,7 +15,10 @@ const fadeInUp = {
 const content = {
   tr: {
     heroTitle: 'Üniversiteler',
-    heroSub: 'Keskin Emaye Akademisi, Sakarya Üniversitesi (SAÜ) ile yürüttüğü resmi iş birliği protokolüyle, akademik derinliği endüstriyel uygulama gücüyle birleştirmektedir. Bu stratejik ortaklık; ortak AR-GE projeleri geliştirmeyi, eğitim müfredatını bilimsel standartlara taşımayı ve ileri ölçüm tekniklerini (Datapaq, Mikroskopi vb.) üretim sahasına entegre etmeyi hedefler. KEA, bu akademik sinerji sayesinde emaye sektöründeki teknik yetkinlik çıtasını yukarı taşımaya devam etmektedir.',
+    heroSub: `Keskin EMAYE Akademisi, emaye teknolojileri alanında bilgi üretimini, araştırma faaliyetlerini ve nitelikli insan kaynağı gelişimini desteklemek amacıyla üniversitelerle güçlü ve sürdürülebilir iş birlikleri kurmaktadır.
+Bugün Akademimiz; Sakarya Üniversitesi (Türkiye), Buhara Devlet Teknik Üniversitesi (Özbekistan) ve Donghua Üniversitesi (Çin) ile geliştirdiği akademik iş birlikleri sayesinde bilgi, araştırma ve uygulamayı uluslararası ölçekte bir araya getirmektedir. 
+Bu iş birlikleri kapsamında ortak eğitim programları, teknik seminerler, araştırma projeleri, öğrenci ve akademisyen etkileşimleri, sertifikasyon çalışmaları ve endüstriyel uygulama faaliyetleri yürütülmektedir.
+Keskin EMAYE Akademisi’nin hedefi; üniversiteler ile sanayi arasında güçlü bir köprü oluşturarak emaye teknolojileri alanında küresel ölçekte tanınan bir bilgi ve mükemmeliyet merkezi haline gelmektir.`,
     listTitle: 'Üniversite İşbirlikleri',
     features: [
       { icon: GraduationCap, title: 'Ortak Müfredat', text: 'SAÜ ve diğer partner üniversitelerle hazırlanan bilimsel temelli eğitim içerikleri.' },
@@ -73,7 +76,7 @@ export default function UniversitelerClient({ universities: dynamicUniversities 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl md:text-2xl text-white/90 max-w-4xl mx-auto leading-relaxed font-medium"
+            className="text-xl md:text-2xl text-white/90 max-w-4xl mx-auto leading-relaxed font-medium whitespace-pre-line"
           >
             {c.heroSub}
           </motion.p>
