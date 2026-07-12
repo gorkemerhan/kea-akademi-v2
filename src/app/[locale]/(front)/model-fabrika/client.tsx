@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { useLocale } from 'next-intl'
 import { Settings, Target, Flame, Lightbulb, CheckCircle2 } from 'lucide-react'
+import ScrollDrivenVideo from '@/components/ui/ScrollDrivenVideo'
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -92,30 +93,12 @@ export default function ModelFabrikaClient() {
         <div className="container mx-auto px-4 md:px-8 relative z-10">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
             
-            {/* Left: Image */}
+            {/* Left: Content */}
             <motion.div 
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="w-full lg:w-1/2"
-            >
-              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-gray-100 group">
-                <Image 
-                  src="/images/model-fabrika.png" 
-                  alt="Model Fabrika"
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-            </motion.div>
-
-            {/* Right: Content */}
-            <motion.div 
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
               className="w-full lg:w-1/2 space-y-8"
             >
               <div>
@@ -145,6 +128,24 @@ export default function ModelFabrikaClient() {
                     ? 'Katılımcılar yalnızca doğru prosesi öğrenmez; aynı zamanda hataları tanımlamayı, kök nedenleri bulmayı ve sürdürülebilir çözümler geliştirmeyi öğrenir.'
                     : 'Participants not only learn the correct process; they also learn to identify errors, find root causes, and develop sustainable solutions.'}
                 </p>
+              </div>
+            </motion.div>
+
+            {/* Right: Image */}
+            <motion.div 
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="w-full lg:w-1/2"
+            >
+              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-gray-100 group">
+                <Image 
+                  src="/images/model-fabrika.png" 
+                  alt="Model Fabrika"
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
               </div>
             </motion.div>
 
@@ -222,6 +223,9 @@ export default function ModelFabrikaClient() {
           </div>
         </div>
       </section>
+
+      {/* 4. Scroll-Driven Video Animation */}
+      <ScrollDrivenVideo src="/videos/Scroll-video.mp4" heightMultiplier={4} />
     </>
   )
 }
