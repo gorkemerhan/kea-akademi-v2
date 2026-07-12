@@ -41,5 +41,14 @@ export default defineType({
       type: 'url',
       description: 'Örn: https://youtube.com/@hesapadi',
     }),
+    defineField({
+      name: 'organizationChart',
+      title: 'Organizasyon Şeması',
+      type: 'image',
+      description: 'Organizasyon Şeması ve Tüzük sayfasında görüntülenecek olan KEA Organizasyon Şeması görseli.',
+      options: {
+        hotspot: true,
+      },
+    }),
   ],
 })

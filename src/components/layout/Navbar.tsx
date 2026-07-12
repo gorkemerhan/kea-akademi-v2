@@ -29,6 +29,7 @@ const navLinks = [
   },
   { nameKey: 'courses', href: '/egitimler' },
   { nameKey: 'universities', href: '/universiteler' },
+  { nameKey: 'organization', href: '/organizasyon' },
   { nameKey: 'contact', href: '/iletisim' },
 ]
 
@@ -45,6 +46,7 @@ const labels: Record<string, Record<string, string>> = {
     overview_world: 'Dünyada Emaye',
     courses: 'Eğitim Programlarımız',
     universities: 'Üniversiteler',
+    organization: 'Organizasyon',
     apply: 'Uygula',
     contact: 'İletişim',
   },
@@ -60,6 +62,7 @@ const labels: Record<string, Record<string, string>> = {
     overview_world: 'Enamel in the World',
     courses: 'Courses',
     universities: 'Universities',
+    organization: 'Organization',
     apply: 'Apply',
     contact: 'Contact',
   }

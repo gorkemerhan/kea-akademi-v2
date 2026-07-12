@@ -11,6 +11,7 @@ const content = {
     about: 'Hakkımızda',
     courses: 'Eğitim Programlarımız',
     universities: 'Üniversite İşbirlikleri',
+    organization: 'Organizasyon',
     contact: 'İletişim',
     location: '144. no:, İbrikdere, 6. Sk., 41255 Kartepe/Kocaeli',
     copyright: 'Keskin Emaye Akademisi. Tüm hakları saklıdır.',
@@ -19,8 +20,9 @@ const content = {
     desc: "The leading enamel training academy in Turkey and the world. We shape the sector with applied training models and strong university collaborations.",
     quickMenu: 'Quick Menu',
     about: 'About Us',
-    courses: 'Trainings',
+    courses: 'Courses',
     universities: 'University Collaborations',
+    organization: 'Organization',
     contact: 'Contact',
     location: '144. no:, İbrikdere, 6. Sk., 41255 Kartepe/Kocaeli',
     copyright: 'Keskin Enamel Academy. All rights reserved.',
@@ -65,6 +67,7 @@ export default function Footer({ contactData }: FooterProps) {
               <li><Link href="/hakkimizda" className="hover:text-[var(--color-kea-orange)] transition-colors">{c.about}</Link></li>
               <li><Link href="/egitimler" className="hover:text-[var(--color-kea-orange)] transition-colors">{c.courses}</Link></li>
               <li><Link href="/universiteler" className="hover:text-[var(--color-kea-orange)] transition-colors">{c.universities}</Link></li>
+              <li><Link href="/organizasyon" className="hover:text-[var(--color-kea-orange)] transition-colors">{c.organization}</Link></li>
             </ul>
           </div>
           <div>
