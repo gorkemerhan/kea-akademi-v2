@@ -48,7 +48,7 @@ export default function ScrollDrivenVideo({ src, heightMultiplier = 3 }: ScrollD
       className="relative w-full bg-[var(--color-kea-navy)]"
       style={{ height: `${heightMultiplier * 100}vh` }}
     >
-      <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center p-4 md:p-12 lg:p-16">
+      <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center px-4 pb-4 pt-28 md:px-12 md:pb-12 md:pt-36 lg:px-16 lg:pb-16 lg:pt-40">
         <div className="w-full h-full max-w-[1600px] mx-auto rounded-[2rem] overflow-hidden shadow-2xl relative bg-black">
           <video
             ref={videoRef}
