@@ -65,67 +65,75 @@ export default function ModelFabrikaClient() {
 
   return (
     <>
-      {/* Top Margin for Navbar Spacing */}
-      <div className="pt-32 bg-[var(--color-kea-navy)]" />
-
-      {/* 1. Hero / Intro Section with Split Layout */}
-      <section className="bg-[var(--color-kea-navy)] text-white py-16 md:py-24 relative overflow-hidden">
-        {/* Subtle background pattern */}
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent" />
+      {/* Standard Site Hero Section */}
+      <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 bg-[var(--color-kea-navy)] overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-tl from-[var(--color-kea-navy)]/95 to-[#002842]/90 z-10" />
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070')] bg-cover bg-center opacity-20" />
         
+        <div className="container mx-auto px-4 md:px-8 relative z-20 text-center">
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-5xl md:text-6xl font-serif font-bold text-white mb-8"
+          >
+            {isTr ? 'Model Fabrika' : 'Model Factory'}
+          </motion.h1>
+          <div className="w-24 h-1 bg-[var(--color-kea-orange)] mx-auto mb-8" />
+        </div>
+      </section>
+
+      {/* 1. Split Layout Section */}
+      <section className="bg-white py-16 md:py-24 relative overflow-hidden">
         <div className="container mx-auto px-4 md:px-8 relative z-10">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
             
             {/* Left: Image */}
             <motion.div 
               initial={{ opacity: 0, x: -40 }}
-              animate={{ opacity: 1, x: 0 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
               transition={{ duration: 0.8 }}
               className="w-full lg:w-1/2"
             >
-              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10 group">
-                {/* User placeholder image path */}
+              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-gray-100 group">
                 <Image 
                   src="/images/model-fabrika.png" 
                   alt="Model Fabrika"
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  // Use Unsplash as a temporary fallback while the user uploads their own image
-                  onError={(e) => {
-                    e.currentTarget.src = "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070"
-                  }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-kea-navy)]/60 to-transparent" />
               </div>
             </motion.div>
 
             {/* Right: Content */}
             <motion.div 
               initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2 }}
               className="w-full lg:w-1/2 space-y-8"
             >
               <div>
-                <h1 className="text-4xl md:text-5xl font-serif font-bold text-white mb-6 leading-tight">
+                <h2 className="text-3xl md:text-4xl font-serif font-bold text-[var(--color-kea-navy)] mb-6 leading-tight">
                   {isTr ? 'KEA Model Fabrika Deneyimi' : 'KEA Model Factory Experience'}
-                </h1>
+                </h2>
                 <div className="w-20 h-1 bg-[var(--color-kea-orange)] mb-6" />
               </div>
 
-              <div className="space-y-6 text-lg text-white/80 font-light leading-relaxed">
+              <div className="space-y-6 text-lg text-gray-700 font-light leading-relaxed">
                 <p>
                   {isTr 
                     ? 'Keskin EMAYE Akademisi’nin merkezinde yer alan Model Fabrika, katılımcılara gerçek üretim süreçlerini deneyimleme fırsatı sunar.'
                     : 'The Model Factory, located at the heart of Keskin Enamel Academy, offers participants the opportunity to experience real production processes.'}
                 </p>
                 
-                <div className="bg-white/5 p-6 rounded-2xl border border-white/10">
-                  <p className="mb-4">{isTr ? 'Burada eğitimler;' : 'Here, trainings are conducted with the approach of:'}</p>
-                  <p className="font-semibold text-white text-xl tracking-wide flex flex-wrap gap-2 items-center text-[var(--color-kea-orange)]">
+                <div className="bg-[var(--color-kea-light)] p-6 rounded-2xl border border-gray-200">
+                  <p className="mb-4 text-gray-800 font-medium">{isTr ? 'Burada eğitimler;' : 'Here, trainings are conducted with the approach of:'}</p>
+                  <p className="font-bold text-[var(--color-kea-navy)] text-lg tracking-wide flex flex-wrap gap-2 items-center">
                     {isTr ? 'Teori → Demonstrasyon → Uygulama → Hata Üretme → Analiz → Problem Çözme → Sonuç Değerlendirme' : 'Theory → Demonstration → Application → Error Generation → Analysis → Problem Solving → Result Evaluation'}
                   </p>
-                  <p className="mt-4">{isTr ? 'yaklaşımıyla yürütülür.' : ''}</p>
+                  <p className="mt-4 text-gray-800 font-medium">{isTr ? 'yaklaşımıyla yürütülür.' : ''}</p>
                 </div>
 
                 <p>
