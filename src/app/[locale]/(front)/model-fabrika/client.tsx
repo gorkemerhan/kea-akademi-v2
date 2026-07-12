@@ -15,6 +15,7 @@ const fadeInUp = {
 const methodologies = [
   {
     icon: Settings,
+    color: 'var(--color-kea-orange)',
     title: {
       tr: 'Kontrollü Hata ve Problem Üretme Sistemi',
       en: 'Controlled Error and Problem Generation System'
@@ -26,6 +27,7 @@ const methodologies = [
   },
   {
     icon: Target,
+    color: 'var(--color-kea-petrol)',
     title: {
       tr: 'Kalite Kontrol ve Hata Analizi',
       en: 'Quality Control and Error Analysis'
@@ -37,6 +39,7 @@ const methodologies = [
   },
   {
     icon: Flame,
+    color: 'var(--color-kea-pink)',
     title: {
       tr: 'Fırın ve Pişirme Teknolojileri',
       en: 'Furnace and Firing Technologies'
@@ -48,6 +51,7 @@ const methodologies = [
   },
   {
     icon: Lightbulb,
+    color: 'var(--color-kea-yellow)',
     title: {
       tr: 'Eğitici Geliştirme Programı',
       en: 'Trainer Development Program'
@@ -173,9 +177,9 @@ export default function ModelFabrikaClient() {
       </section>
 
       {/* 3. Methodology Cards Section */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-[var(--color-kea-light)]">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1400px] mx-auto">
             {methodologies.map((mod, i) => {
               const Icon = mod.icon
               return (
@@ -185,18 +189,21 @@ export default function ModelFabrikaClient() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="bg-[var(--color-kea-light)] rounded-[2rem] p-8 md:p-10 border border-gray-100 shadow-xl hover:shadow-2xl transition-shadow duration-300 group"
+                  className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 group hover:-translate-y-1 border border-gray-50 flex flex-col"
                 >
-                  <div className="flex items-center gap-6 mb-6">
-                    <div className="w-16 h-16 bg-[var(--color-kea-navy)] text-white rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[var(--color-kea-petrol)] transition-all duration-300">
-                      <Icon size={32} />
+                  <div className="mb-6">
+                    <div 
+                      className="w-14 h-14 rounded-2xl flex items-center justify-center text-white mb-6 transform group-hover:scale-110 transition-transform"
+                      style={{ backgroundColor: mod.color }}
+                    >
+                      <Icon size={28} />
                     </div>
-                    <h3 className="text-2xl font-bold text-[var(--color-kea-navy)] leading-snug">
+                    <h3 className="text-xl font-bold text-[var(--color-kea-navy)] leading-snug">
                       {isTr ? mod.title.tr : mod.title.en}
                     </h3>
                   </div>
                   
-                  <div className="text-gray-600 text-base leading-relaxed space-y-3 pl-2">
+                  <div className="text-gray-600 text-sm leading-relaxed space-y-3 flex-grow">
                     {(isTr ? mod.desc.tr : mod.desc.en).split('\n').map((paragraph, idx) => {
                       if (paragraph.trim().startsWith('•')) {
                         return (
