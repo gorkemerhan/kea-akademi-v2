@@ -51,7 +51,7 @@ export default function ScrollDrivenVideo({ src, heightMultiplier = 3 }: ScrollD
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center px-4 pb-4 pt-28 md:px-12 md:pb-12 md:pt-36 lg:px-16 lg:pb-16 lg:pt-40">
         <div className="w-full h-full flex items-center justify-center max-w-[1600px] mx-auto">
           <div 
-            className="relative w-full h-full rounded-[2rem] overflow-hidden shadow-2xl bg-black flex-shrink-0"
+            className="relative w-full h-full rounded-[2rem] overflow-hidden shadow-2xl bg-[var(--color-kea-navy)] flex-shrink-0"
             style={{
               maxWidth: 'min(100%, calc((100vh - 12rem) * 16 / 9))',
               maxHeight: 'min(100%, calc(100vw * 9 / 16))'
@@ -67,7 +67,7 @@ export default function ScrollDrivenVideo({ src, heightMultiplier = 3 }: ScrollD
               onLoadedMetadata={handleLoadedMetadata}
             />
             {/* Subtle overlay gradient to blend edges if needed */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-kea-navy)]/30 to-transparent pointer-events-none" />
           </div>
         </div>
       </div>
