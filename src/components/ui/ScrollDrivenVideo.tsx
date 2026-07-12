@@ -45,21 +45,23 @@ export default function ScrollDrivenVideo({ src, heightMultiplier = 3 }: ScrollD
   return (
     <section 
       ref={containerRef} 
-      className="relative w-full bg-black"
+      className="relative w-full bg-[var(--color-kea-navy)]"
       style={{ height: `${heightMultiplier * 100}vh` }}
     >
-      <div className="sticky top-0 w-full h-screen overflow-hidden bg-black flex items-center justify-center">
-        <video
-          ref={videoRef}
-          src={src}
-          className="w-full h-full object-cover"
-          muted
-          playsInline
-          preload="auto"
-          onLoadedMetadata={handleLoadedMetadata}
-        />
-        {/* Subtle overlay gradient to blend edges */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-kea-navy)] to-transparent pointer-events-none" />
+      <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center p-4 md:p-12 lg:p-16">
+        <div className="w-full h-full max-w-[1600px] mx-auto rounded-[2rem] overflow-hidden shadow-2xl relative bg-black">
+          <video
+            ref={videoRef}
+            src={src}
+            className="w-full h-full object-cover"
+            muted
+            playsInline
+            preload="auto"
+            onLoadedMetadata={handleLoadedMetadata}
+          />
+          {/* Subtle overlay gradient to blend edges */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+        </div>
       </div>
     </section>
   )
