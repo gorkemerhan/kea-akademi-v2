@@ -49,18 +49,26 @@ export default function ScrollDrivenVideo({ src, heightMultiplier = 3 }: ScrollD
       style={{ height: `${heightMultiplier * 100}vh` }}
     >
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center px-4 pb-4 pt-28 md:px-12 md:pb-12 md:pt-36 lg:px-16 lg:pb-16 lg:pt-40">
-        <div className="w-full h-full max-w-[1600px] mx-auto rounded-[2rem] overflow-hidden shadow-2xl relative bg-black">
-          <video
-            ref={videoRef}
-            src={src}
-            className="w-full h-full object-contain"
-            muted
-            playsInline
-            preload="auto"
-            onLoadedMetadata={handleLoadedMetadata}
-          />
-          {/* Subtle overlay gradient to blend edges */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+        <div className="w-full h-full flex items-center justify-center max-w-[1600px] mx-auto">
+          <div 
+            className="relative w-full h-full rounded-[2rem] overflow-hidden shadow-2xl bg-black flex-shrink-0"
+            style={{
+              maxWidth: 'min(100%, calc((100vh - 12rem) * 16 / 9))',
+              maxHeight: 'min(100%, calc(100vw * 9 / 16))'
+            }}
+          >
+            <video
+              ref={videoRef}
+              src={src}
+              className="absolute inset-0 w-full h-full object-cover"
+              muted
+              playsInline
+              preload="auto"
+              onLoadedMetadata={handleLoadedMetadata}
+            />
+            {/* Subtle overlay gradient to blend edges if needed */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+          </div>
         </div>
       </div>
     </section>
