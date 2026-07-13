@@ -30,7 +30,14 @@ const navLinks = [
   { nameKey: 'courses', href: '/egitimler' },
   { nameKey: 'model_fabrika', href: '/model-fabrika' },
   { nameKey: 'universities', href: '/universiteler' },
-  { nameKey: 'organization', href: '/organizasyon' },
+  { 
+    nameKey: 'organization', 
+    href: '/organizasyon',
+    subItems: [
+      { nameKey: 'org_chart', href: '/organizasyon#organizasyon-semasi' },
+      { nameKey: 'rules', href: '/organizasyon#tuzuk' },
+    ]
+  },
   { nameKey: 'contact', href: '/iletisim' },
 ]
 
@@ -49,6 +56,8 @@ const labels: Record<string, Record<string, string>> = {
     model_fabrika: 'Model Fabrika',
     universities: 'Üniversiteler',
     organization: 'Organizasyon ve Tüzük',
+    org_chart: 'Organizasyon Şeması',
+    rules: 'Tüzük',
     apply: 'Uygula',
     contact: 'İletişim',
   },
@@ -66,6 +75,8 @@ const labels: Record<string, Record<string, string>> = {
     model_fabrika: 'Model Factory',
     universities: 'Universities',
     organization: 'Organization',
+    org_chart: 'Organization Chart',
+    rules: 'Rules & Charter',
     apply: 'Apply',
     contact: 'Contact',
   }

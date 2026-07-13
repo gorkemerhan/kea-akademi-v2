@@ -155,7 +155,7 @@ export default function OrganizasyonClient({ initialChartUrl }: { initialChartUr
       </section>
 
       {/* Organizasyon Şeması Section */}
-      <section className="py-24 bg-[var(--color-kea-light)] relative overflow-hidden">
+      <section id="organizasyon-semasi" className="py-24 bg-[var(--color-kea-light)] relative overflow-hidden">
         <div className="container mx-auto px-4 md:px-8 relative z-10">
           <div className="text-center mb-16">
             <motion.h2 
@@ -201,7 +201,7 @@ export default function OrganizasyonClient({ initialChartUrl }: { initialChartUr
       </section>
 
       {/* Tüzük Accordion Section */}
-      <section className="py-24 bg-white relative">
+      <section id="tuzuk" className="py-24 bg-white relative">
         <div className="container mx-auto px-4 md:px-8 max-w-4xl">
           <div className="text-center mb-16">
             <motion.div 
