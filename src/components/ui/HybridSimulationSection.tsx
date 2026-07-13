@@ -50,8 +50,11 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
     offset: ["start start", "end end"]
   })
 
+  const [debugProgress, setDebugProgress] = useState(0)
+
   // Scrub Video (0 to 0.6)
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    setDebugProgress(latest)
     if (videoRef.current && duration > 0) {
       const progress = Math.min(latest / 0.6, 1)
       const targetTime = progress * duration
@@ -73,6 +76,11 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
 
   return (
     <section ref={containerRef} className="relative z-50 h-[600vh] bg-[var(--color-kea-navy)]">
+      {/* DEBUG UI */}
+      <div className="fixed top-[200px] left-4 z-[9999] bg-black text-white p-4 rounded font-mono text-xl md:text-2xl shadow-2xl pointer-events-none">
+        Debug Scroll: {debugProgress.toFixed(3)}
+      </div>
+
       <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center px-4 pb-4 pt-28 md:px-12 md:pb-12 md:pt-32 lg:px-16 lg:pb-16 lg:pt-36">
         
         {/* Fixed Title (Başından sonuna kadar) */}
