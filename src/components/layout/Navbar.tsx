@@ -48,7 +48,7 @@ const labels: Record<string, Record<string, string>> = {
     courses: 'Eğitimler',
     model_fabrika: 'Model Fabrika',
     universities: 'Üniversiteler',
-    organization: 'Organizasyon',
+    organization: 'Organizasyon ve Tüzük',
     apply: 'Uygula',
     contact: 'İletişim',
   },
