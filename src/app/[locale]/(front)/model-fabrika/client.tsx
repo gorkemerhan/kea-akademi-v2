@@ -121,7 +121,8 @@ export default function ModelFabrikaClient() {
                     : 'The Model Factory, located at the heart of Keskin Enamel Academy, offers participants the opportunity to experience real production processes.'}
                 </p>
                 
-                <div className="bg-[var(--color-kea-light)] p-6 rounded-2xl border border-gray-200">
+                <div className="bg-white p-6 md:p-8 rounded-2xl border-2 border-[var(--color-kea-petrol)]/10 shadow-lg relative overflow-hidden">
+                  <div className="absolute top-0 left-0 w-1.5 h-full bg-[var(--color-kea-orange)]" />
                   <p className="mb-4 text-gray-800 font-medium">{isTr ? 'Burada eğitimler;' : 'Here, trainings are conducted with the approach of:'}</p>
                   <p className="font-bold text-[var(--color-kea-navy)] text-lg tracking-wide flex flex-wrap gap-2 items-center">
                     {isTr ? 'Teori → Demonstrasyon → Uygulama → Hata Üretme → Analiz → Problem Çözme → Sonuç Değerlendirme' : 'Theory → Demonstration → Application → Error Generation → Analysis → Problem Solving → Result Evaluation'}
@@ -145,13 +146,16 @@ export default function ModelFabrikaClient() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="w-full lg:w-1/2"
             >
-              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-gray-100 group">
-                <Image 
-                  src="/images/model-fabrika.png" 
-                  alt="Model Fabrika"
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
+              <div className="relative p-2 md:p-4 bg-white rounded-[2rem] shadow-2xl border border-gray-100 group">
+                <div className="absolute -inset-1 bg-gradient-to-tr from-[var(--color-kea-petrol)]/20 to-[var(--color-kea-orange)]/20 rounded-[2.2rem] blur-sm -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-gray-100/50">
+                  <Image 
+                    src="/images/model-fabrika.png" 
+                    alt="Model Fabrika"
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
               </div>
             </motion.div>
 
