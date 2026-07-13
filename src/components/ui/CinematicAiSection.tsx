@@ -67,7 +67,7 @@ export default function CinematicAiSection({ isTr = true }: CinematicAiSectionPr
           <h2 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-[var(--color-kea-navy)] mb-4 md:mb-6 tracking-tight drop-shadow-sm">
             {isTr ? 'Yapay Zekâ Destekli Hata Analizi' : 'AI-Supported Defect Analysis'}
           </h2>
-          <div className="w-16 md:w-24 h-1.5 bg-gradient-to-r from-[var(--color-kea-orange)] to-amber-500 mx-auto rounded-full shadow-sm" />
+          <div className="w-16 md:w-24 h-1.5 bg-gradient-to-r from-[var(--color-kea-pink)] to-rose-500 mx-auto rounded-full shadow-sm" />
         </div>
 
         {/* Center Origin Container for Absolute Positioning */}
@@ -78,7 +78,7 @@ export default function CinematicAiSection({ isTr = true }: CinematicAiSectionPr
             style={{ x: textX }}
             className="absolute left-4 md:left-12 lg:left-[5vw] mt-24 md:mt-32 lg:mt-48 w-[90vw] md:w-[45vw] z-30"
           >
-            <div className="bg-[var(--color-kea-navy)] rounded-[2rem] p-8 md:p-12 shadow-[0_0_40px_rgba(255,107,0,0.15)] border border-[var(--color-kea-orange)]/30 flex flex-col justify-center h-auto">
+            <div className="bg-[var(--color-kea-navy)] rounded-[2rem] p-8 md:p-12 shadow-[0_0_40px_rgba(213,56,96,0.15)] border-l-[6px] border-l-[var(--color-kea-pink)] flex flex-col justify-center h-auto">
               <p className="text-xl md:text-2xl text-white/90 font-light leading-relaxed">
                 {isTr 
                   ? 'KEA Model Fabrikası, kamera sistemleri ve yapay zekâ destekli analiz altyapısıyla çalışmaktadır. Kontrollü olarak oluşturulan kusurlar, görüntü işleme sistemleri tarafından tespit edilir ve kursiyerler tarafından analiz edilir.'
