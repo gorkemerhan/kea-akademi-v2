@@ -109,7 +109,7 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
               <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-kea-navy)]/30 to-transparent pointer-events-none" />
               
               {/* Logo Overlay */}
-              <div className="absolute bottom-1 right-3 md:bottom-2 md:right-6 w-16 md:w-24 z-10 opacity-90 pointer-events-none drop-shadow-lg">
+              <div className="absolute bottom-0 right-4 md:bottom-0 md:right-8 w-16 md:w-24 z-10 opacity-90 pointer-events-none drop-shadow-lg mb-2">
                 <img src="/images/stroke.png" alt="KEA Stroke Logo" className="w-full h-auto object-contain" />
               </div>
             </div>
