@@ -156,15 +156,10 @@ export default function ModelFabrikaClient() {
             </motion.div>
 
           </div>
-        </div>
-      </section>
+          </div>
 
-      {/* 2 & 3. Philosophy Quote & Methodology Cards (Merged for compactness) */}
-      <section className="pt-16 pb-20 md:pt-20 md:pb-24 bg-[var(--color-kea-light)] relative z-20 overflow-hidden">
-        {/* Decorative background element */}
-        <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white to-transparent opacity-50 pointer-events-none" />
-        
-        <div className="container mx-auto px-4 md:px-8 relative z-10">
+          {/* 2 & 3. Methodology Cards & Philosophy Quote (Now flowing within the same section) */}
+          <div className="mt-20 md:mt-32">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1400px] mx-auto mb-16">
             {methodologies.map((mod, i) => {
               const Icon = mod.icon
@@ -225,9 +220,9 @@ export default function ModelFabrikaClient() {
               <span className="absolute bottom-0 right-0 text-5xl md:text-6xl text-[var(--color-kea-orange)]/20 font-serif leading-none">"</span>
             </div>
           </motion.div>
+          </div>
         </div>
       </section>
-
       {/* 4. Hybrid Scroll-Driven Animation Section */}
       <HybridSimulationSection isTr={isTr} />
 
