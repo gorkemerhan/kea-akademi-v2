@@ -62,8 +62,8 @@ export default function TrainingFlowSection({ isTr }: TrainingFlowSectionProps) 
     <section ref={containerRef} className="relative w-full bg-[var(--color-kea-light)] py-16 md:py-20 overflow-hidden">
       
       {/* Background Watermark Logo */}
-      <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none overflow-hidden">
-        <img src="/images/stroke.png" alt="KEA Background Watermark" className="w-[150vw] md:w-[80vw] object-contain rotate-[-15deg] scale-125 md:scale-100" />
+      <div className="absolute inset-0 flex items-start justify-center opacity-[0.08] pointer-events-none overflow-hidden">
+        <img src="/images/stroke.png" alt="KEA Background Watermark" className="w-[150vw] md:w-[80vw] object-contain rotate-[-15deg] scale-125 md:scale-100 translate-y-32" />
       </div>
 
       {/* Title */}
