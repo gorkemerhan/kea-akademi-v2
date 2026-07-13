@@ -114,7 +114,7 @@ export default function TrainingFlowSection({ isTr }: TrainingFlowSectionProps) 
                     <h3 className="text-xl md:text-2xl font-semibold text-white mb-3">
                       {isTr ? step.tr.title : step.en.title}
                     </h3>
-                    <p className="text-white/80 leading-relaxed text-sm md:text-base">
+                    <p className="text-left text-white/80 leading-relaxed text-sm md:text-base">
                       {isTr ? step.tr.desc : step.en.desc}
                     </p>
                   </div>
