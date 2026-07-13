@@ -156,7 +156,6 @@ export default function ModelFabrikaClient() {
             </motion.div>
 
           </div>
-          </div>
 
           {/* 2 & 3. Methodology Cards & Philosophy Quote (Now flowing within the same section) */}
           <div className="mt-20 md:mt-32">
