@@ -111,7 +111,7 @@ export default function Navbar() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+      className={`fixed top-0 w-full z-[100] transition-all duration-300 ${
         scrolled ? 'bg-white shadow-md py-3' : 'bg-transparent py-5'
       }`}
     >

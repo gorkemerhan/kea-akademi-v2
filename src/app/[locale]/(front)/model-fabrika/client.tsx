@@ -226,6 +226,11 @@ export default function ModelFabrikaClient() {
 
       {/* 4. Hybrid Scroll-Driven Animation Section */}
       <HybridSimulationSection isTr={isTr} />
+
+      {/* Spacer to isolate scroll timing and provide a reading buffer */}
+      <div className="w-full h-[100vh] bg-[var(--color-kea-navy)] pointer-events-none" />
+
     </>
   )
 }
+// Force HMR reload Mon Jul 13 05:50:43 +03 2026

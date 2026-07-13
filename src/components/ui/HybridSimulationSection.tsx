@@ -72,7 +72,7 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
   const textOpacity = useTransform(scrollYProgress, [0.7, 0.8, 1], [0, 1, 1])
 
   return (
-    <section ref={containerRef} className="relative h-[600vh] bg-[var(--color-kea-navy)]">
+    <section ref={containerRef} className="relative z-50 h-[600vh] bg-[var(--color-kea-navy)]">
       <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center px-4 pb-4 pt-28 md:px-12 md:pb-12 md:pt-32 lg:px-16 lg:pb-16 lg:pt-36">
         
         {/* Fixed Title (Başından sonuna kadar) */}
