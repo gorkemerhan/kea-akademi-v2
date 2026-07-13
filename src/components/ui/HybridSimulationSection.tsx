@@ -139,12 +139,13 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
                 </div>
               </div>
 
-              <div className="w-full max-w-2xl bg-[#002236] border border-[var(--color-kea-orange)]/30 rounded-xl p-3 md:p-4 text-center mt-2">
-                <p className="text-sm md:text-base text-white/80 font-light">
+              <div className="w-full flex items-center justify-center gap-2 mt-2">
+                <div className="w-2 h-2 rounded-full bg-[var(--color-kea-orange)] shrink-0" />
+                <span className="text-white/90 font-medium text-sm md:text-base leading-snug">
                   {isTr 
                     ? 'Her senaryo tek değişken prensibine göre oluşturulur. Böylece sebep–sonuç ilişkisi net şekilde gözlemlenebilir.'
                     : 'Each scenario is created according to the single variable principle. Thus, the cause-effect relationship can be clearly observed.'}
-                </p>
+                </span>
               </div>
 
             </div>
