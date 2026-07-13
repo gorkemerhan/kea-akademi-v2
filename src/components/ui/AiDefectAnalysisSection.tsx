@@ -16,22 +16,21 @@ export default function AiDefectAnalysisSection({ isTr = true }: AiDefectAnalysi
     offset: ["start start", "end end"]
   })
 
-  // SLIDE 1: Title, Description, and Images (0 to 0.33)
-  const slide1Opacity = useTransform(scrollYProgress, [0, 0.05, 0.28, 0.33], [0, 1, 1, 0])
-  const slide1Y = useTransform(scrollYProgress, [0, 0.05, 0.28, 0.33], [30, 0, 0, -30])
+  // SLIDE 1: Title, Description, and Images (0 to 0.3)
+  const slide1Opacity = useTransform(scrollYProgress, [0, 0.05, 0.25, 0.30], [0, 1, 1, 0])
+  const slide1Y = useTransform(scrollYProgress, [0, 0.05, 0.25, 0.30], [30, 0, 0, -30])
   
-  // Images sliding in
-  const imageLeftX = useTransform(scrollYProgress, [0.05, 0.15], [-100, 0])
-  const imageRightX = useTransform(scrollYProgress, [0.05, 0.15], [100, 0])
-  const imageOpacity = useTransform(scrollYProgress, [0.05, 0.15, 0.28, 0.33], [0, 1, 1, 0])
+  // Images sliding in (sync with slide 1)
+  const imageLeftX = useTransform(scrollYProgress, [0, 0.1], ["-20vw", "0vw"])
+  const imageRightX = useTransform(scrollYProgress, [0, 0.1], ["20vw", "0vw"])
 
-  // SLIDE 2: Eğitim Akışı (0.35 to 0.66)
-  const slide2Opacity = useTransform(scrollYProgress, [0.35, 0.4, 0.6, 0.66], [0, 1, 1, 0])
-  const slide2Y = useTransform(scrollYProgress, [0.35, 0.4, 0.6, 0.66], [30, 0, 0, -30])
+  // SLIDE 2: Eğitim Akışı (0.32 to 0.65)
+  const slide2Opacity = useTransform(scrollYProgress, [0.32, 0.37, 0.60, 0.65], [0, 1, 1, 0])
+  const slide2Y = useTransform(scrollYProgress, [0.32, 0.37, 0.60, 0.65], [30, 0, 0, -30])
 
-  // SLIDE 3: Sonuç (0.68 to 1.0)
-  const slide3Opacity = useTransform(scrollYProgress, [0.68, 0.73, 0.95, 1], [0, 1, 1, 0])
-  const slide3Y = useTransform(scrollYProgress, [0.68, 0.73, 0.95, 1], [30, 0, 0, -30])
+  // SLIDE 3: Sonuç (0.67 to 1.0)
+  const slide3Opacity = useTransform(scrollYProgress, [0.67, 0.72, 0.95, 1], [0, 1, 1, 0])
+  const slide3Y = useTransform(scrollYProgress, [0.67, 0.72, 0.95, 1], [30, 0, 0, -30])
 
   const flowSteps = [
     isTr ? 'Normal üretim gerçekleştirilir.' : 'Normal production is carried out.',
@@ -45,7 +44,7 @@ export default function AiDefectAnalysisSection({ isTr = true }: AiDefectAnalysi
   ]
 
   return (
-    <section ref={containerRef} className="relative h-[500vh] bg-[var(--color-kea-navy)]">
+    <section ref={containerRef} className="relative h-[800vh] bg-[var(--color-kea-navy)]">
       <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center px-4 md:px-12 lg:px-16">
         
         {/* SLIDE 1 */}
@@ -70,10 +69,9 @@ export default function AiDefectAnalysisSection({ isTr = true }: AiDefectAnalysi
                 <motion.div
                   key={num}
                   style={{ 
-                    x: idx < 2 ? imageLeftX : imageRightX,
-                    opacity: imageOpacity
+                    x: idx < 2 ? imageLeftX : imageRightX
                   }}
-                  className="relative aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black/40"
+                  className="relative aspect-square rounded-2xl overflow-hidden border-2 border-white/20 shadow-2xl bg-black/40"
                 >
                   <Image 
                     src={`/images/ai-defects/defect-${num}.png`}
