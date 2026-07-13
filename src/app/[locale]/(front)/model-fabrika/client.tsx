@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useLocale } from 'next-intl'
 import { Settings, Target, Flame, Lightbulb, CheckCircle2 } from 'lucide-react'
 import HybridSimulationSection from '@/components/ui/HybridSimulationSection'
+import CinematicAiSection from '@/components/ui/CinematicAiSection'
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -230,17 +231,8 @@ export default function ModelFabrikaClient() {
       {/* Spacer to isolate scroll timing and provide a reading buffer */}
       <div className="w-full h-[100vh] bg-[var(--color-kea-navy)] pointer-events-none" />
 
-      {/* 5. AI Defect Analysis Static Title Section */}
-      <section className="bg-white relative">
-        <div className="container mx-auto px-4 md:px-8 pb-10 pt-24 md:pt-32">
-          <div className="text-center max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-[var(--color-kea-navy)] mb-8 tracking-tight">
-              {isTr ? 'Yapay Zekâ Destekli Hata Analizi' : 'AI-Supported Defect Analysis'}
-            </h2>
-            <div className="w-16 md:w-24 h-1.5 bg-gradient-to-r from-[var(--color-kea-orange)] to-amber-500 mx-auto rounded-full shadow-sm" />
-          </div>
-        </div>
-      </section>
+      {/* 5. AI Defect Analysis Cinematic Scroll Sequence */}
+      <CinematicAiSection isTr={isTr} />
 
     </>
   )
