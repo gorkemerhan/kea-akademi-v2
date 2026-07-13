@@ -159,7 +159,7 @@ export default function ModelFabrikaClient() {
           </div>
 
           {/* 2 & 3. Methodology Cards & Philosophy Quote (Now flowing within the same section) */}
-          <div className="mt-20 md:mt-32">
+          <div className="mt-10 md:mt-12">
           <motion.div 
             {...fadeInUp}
             className="max-w-4xl mx-auto text-center mb-16"
