@@ -5,7 +5,6 @@ import Image from 'next/image'
 import { useLocale } from 'next-intl'
 import { Settings, Target, Flame, Lightbulb, CheckCircle2 } from 'lucide-react'
 import HybridSimulationSection from '@/components/ui/HybridSimulationSection'
-import AiDefectAnalysisSection from '@/components/ui/AiDefectAnalysisSection'
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -227,9 +226,6 @@ export default function ModelFabrikaClient() {
 
       {/* 4. Hybrid Scroll-Driven Animation Section */}
       <HybridSimulationSection isTr={isTr} />
-
-      {/* 5. AI Defect Analysis Section */}
-      <AiDefectAnalysisSection isTr={isTr} />
     </>
   )
 }
