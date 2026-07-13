@@ -77,7 +77,7 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
       <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center px-4 pb-4 pt-28 md:px-12 md:pb-12 md:pt-32 lg:px-16 lg:pb-16 lg:pt-36">
         
         {/* Fixed Title (Başından sonuna kadar) */}
-        <div className="relative z-30 text-center px-4 mb-4 md:mb-8 shrink-0 w-full">
+        <div className="relative z-30 text-center px-4 mb-10 md:mb-20 shrink-0 w-full">
           <h2 className="text-2xl md:text-4xl lg:text-5xl font-serif font-bold text-white mb-4 drop-shadow-lg">
             {isTr ? 'Kontrollü Hata Simülasyon Sistemi' : 'Controlled Error Simulation System'}
           </h2>
@@ -113,9 +113,9 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
           {/* TEXT LAYER */}
           <motion.div 
             style={{ opacity: textOpacity, y: textY }}
-            className="absolute inset-0 flex flex-col items-center justify-center pointer-events-auto z-20"
+            className="absolute inset-0 flex flex-col items-center justify-center pointer-events-auto z-20 pt-8 md:pt-16 pb-4"
           >
-            <div className="w-full max-w-5xl bg-[#001726] border-2 border-[#002b4a] rounded-[2.5rem] p-6 md:p-10 shadow-[0_0_80px_rgba(0,0,0,0.6)] flex flex-col items-center">
+            <div className="w-full max-w-5xl bg-[#001726] border-2 border-[#002b4a] rounded-[2.5rem] p-8 md:p-12 shadow-[0_0_80px_rgba(0,0,0,0.6)] flex flex-col items-center max-h-full overflow-y-auto">
               
               <p className="text-base md:text-lg text-white/95 font-medium leading-relaxed mb-10 text-center max-w-4xl">
                 {isTr 
@@ -123,16 +123,17 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
                   : 'In KEA’s innovative training infrastructure, error scenarios are applied to production processes in a controlled and safe manner. The aim is for participants to learn by experiencing the problems they may encounter in real production environments.'}
               </p>
 
-              <div className="w-full mb-10">
+              <div className="w-full mb-12">
                 <h3 className="text-xl md:text-2xl font-serif font-bold text-white text-center mb-8">
                   {isTr ? 'Simüle Edilen Başlıca Hatalar' : 'Main Simulated Errors'}
                 </h3>
                 
-                {/* 2 Satırlık Kompakt Liste (6 Kolonlu) */}
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+                {/* 3 Satırlık Bullets Listesi (12 item / 4 Kolon = 3 Satır) */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-5 gap-x-6">
                   {errors.map((error, idx) => (
-                    <div key={idx} className="bg-[#002236] rounded-lg p-3 flex items-center justify-center text-center border border-[#003855] hover:bg-[#00304a] transition-colors">
-                      <span className="text-white font-medium text-xs leading-snug">{error}</span>
+                    <div key={idx} className="flex items-center gap-3">
+                      <div className="w-2.5 h-2.5 rounded-full bg-[var(--color-kea-orange)] shrink-0" />
+                      <span className="text-white/90 font-medium text-sm md:text-base leading-snug">{error}</span>
                     </div>
                   ))}
                 </div>
