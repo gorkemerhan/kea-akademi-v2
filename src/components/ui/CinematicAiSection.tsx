@@ -64,7 +64,7 @@ export default function CinematicAiSection({ isTr = true }: CinematicAiSectionPr
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
         
         {/* Absolute Title that stays pinned at the top of the screen */}
-        <div className="absolute top-24 md:top-32 left-0 w-full z-50 px-4 md:px-8 text-center pointer-events-none">
+        <div className="absolute top-32 md:top-40 left-0 w-full z-50 px-4 md:px-8 text-center pointer-events-none">
           <h2 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-[var(--color-kea-navy)] mb-4 md:mb-6 tracking-tight drop-shadow-sm">
             {isTr ? 'Yapay Zekâ Destekli Hata Analizi' : 'AI-Supported Defect Analysis'}
           </h2>
