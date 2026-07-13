@@ -135,7 +135,7 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
               opacity: isVideoHidden ? 1 : 0,
               pointerEvents: isVideoHidden ? 'auto' : 'none'
             }}
-            className="absolute inset-0 flex flex-col items-center justify-center z-20 pt-2 md:pt-8 pb-2 transition-opacity duration-700 delay-100"
+            className="absolute inset-0 flex flex-col items-center justify-start z-20 pt-4 md:pt-10 pb-2 transition-opacity duration-700 delay-100"
           >
             <div className="w-full max-w-5xl bg-transparent flex flex-col items-center p-5 md:p-8">
               
