@@ -64,13 +64,13 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
     }
   })
 
-  // Video Container Fading (0.6 to 0.7)
-  const videoOpacity = useTransform(scrollYProgress, [0.6, 0.7], [1, 0])
-  const videoScale = useTransform(scrollYProgress, [0.6, 0.7], [1, 0.8])
+  // Video Container Fading (0.6 to 0.7, and stays hidden)
+  const videoOpacity = useTransform(scrollYProgress, [0.6, 0.7, 1], [1, 0, 0])
+  const videoScale = useTransform(scrollYProgress, [0.6, 0.7, 1], [1, 0.8, 0.8])
 
-  // Text Container Fading (0.7 to 0.8)
-  const textOpacity = useTransform(scrollYProgress, [0.7, 0.8], [0, 1])
-  const textY = useTransform(scrollYProgress, [0.7, 0.8], [50, 0])
+  // Text Container Fading (0.7 to 0.8, and stays fully visible)
+  const textOpacity = useTransform(scrollYProgress, [0.7, 0.8, 1], [0, 1, 1])
+  const textY = useTransform(scrollYProgress, [0.7, 0.8, 1], [50, 0, 0])
 
   return (
     <section ref={containerRef} className="relative h-[600vh] bg-[var(--color-kea-navy)]">
@@ -115,9 +115,9 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
             style={{ opacity: textOpacity, y: textY }}
             className="absolute inset-0 flex flex-col items-center justify-center pointer-events-auto z-20"
           >
-            <div className="w-full max-w-5xl bg-[#001a2c] border border-white/10 rounded-[2.5rem] p-6 md:p-10 shadow-[0_0_50px_rgba(0,0,0,0.5)] flex flex-col items-center">
+            <div className="w-full max-w-5xl bg-[#001726] border-2 border-[#002b4a] rounded-[2.5rem] p-6 md:p-10 shadow-[0_0_80px_rgba(0,0,0,0.6)] flex flex-col items-center">
               
-              <p className="text-base md:text-lg text-white/90 font-light leading-relaxed mb-10 text-center max-w-4xl">
+              <p className="text-base md:text-lg text-white/95 font-medium leading-relaxed mb-10 text-center max-w-4xl">
                 {isTr 
                   ? 'KEA’nın yenilikçi eğitim altyapısında, üretim süreçlerine kontrollü ve güvenli şekilde hata senaryoları uygulanmaktadır. Amaç, katılımcıların gerçek üretim ortamlarında karşılaşabilecekleri problemleri yaşayarak öğrenmeleridir.'
                   : 'In KEA’s innovative training infrastructure, error scenarios are applied to production processes in a controlled and safe manner. The aim is for participants to learn by experiencing the problems they may encounter in real production environments.'}
@@ -131,15 +131,15 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
                 {/* 2 Satırlık Kompakt Liste (6 Kolonlu) */}
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
                   {errors.map((error, idx) => (
-                    <div key={idx} className="bg-white/10 rounded-lg p-3 flex items-center justify-center text-center border border-white/5">
-                      <span className="text-white/80 font-medium text-xs leading-snug">{error}</span>
+                    <div key={idx} className="bg-[#002236] rounded-lg p-3 flex items-center justify-center text-center border border-[#003855] hover:bg-[#00304a] transition-colors">
+                      <span className="text-white font-medium text-xs leading-snug">{error}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="w-full max-w-3xl bg-[var(--color-kea-orange)]/10 border border-[var(--color-kea-orange)]/30 rounded-2xl p-6 text-center">
-                <p className="text-base md:text-lg text-white font-medium">
+              <div className="w-full max-w-3xl bg-[var(--color-kea-orange)] border-2 border-[var(--color-kea-orange)] rounded-2xl p-6 text-center">
+                <p className="text-base md:text-lg text-[#001726] font-bold">
                   {isTr 
                     ? 'Her senaryo tek değişken prensibine göre oluşturulur. Böylece sebep–sonuç ilişkisi net şekilde gözlemlenebilir.'
                     : 'Each scenario is created according to the single variable principle. Thus, the cause-effect relationship can be clearly observed.'}
