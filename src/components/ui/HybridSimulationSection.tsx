@@ -33,12 +33,11 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
     offset: ["start start", "end end"]
   })
 
-  // Scrub Video (0 to 0.5)
+  // Scrub Video (0 to 0.6)
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (videoRef.current && duration > 0) {
-      // Map 0 -> 0.5 scroll progress to 0 -> duration
-      // If progress > 0.5, cap it at duration
-      const progress = Math.min(latest / 0.5, 1)
+      // Map 0 -> 0.6 scroll progress to 0 -> duration
+      const progress = Math.min(latest / 0.6, 1)
       const targetTime = progress * duration
       
       requestAnimationFrame(() => {
@@ -56,18 +55,26 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
     }
   }
 
-  // Video Container Fading (0.5 to 0.6)
-  const videoOpacity = useTransform(scrollYProgress, [0.5, 0.6], [1, 0])
-  const videoScale = useTransform(scrollYProgress, [0.5, 0.6], [1, 0.8])
+  // Video Container Fading (0.6 to 0.7)
+  const videoOpacity = useTransform(scrollYProgress, [0.6, 0.7], [1, 0])
+  const videoScale = useTransform(scrollYProgress, [0.6, 0.7], [1, 0.8])
 
-  // Text Container Fading (0.6 to 0.7)
-  const textOpacity = useTransform(scrollYProgress, [0.6, 0.7], [0, 1])
-  const textY = useTransform(scrollYProgress, [0.6, 0.7], [50, 0])
+  // Text Container Fading (0.7 to 0.8)
+  const textOpacity = useTransform(scrollYProgress, [0.7, 0.8], [0, 1])
+  const textY = useTransform(scrollYProgress, [0.7, 0.8], [50, 0])
 
   return (
-    <section ref={containerRef} className="relative h-[400vh] bg-[var(--color-kea-navy)]">
-      <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center px-4 pb-4 pt-28 md:px-12 md:pb-12 md:pt-36 lg:px-16 lg:pb-16 lg:pt-40">
+    <section ref={containerRef} className="relative h-[600vh] bg-[var(--color-kea-navy)]">
+      <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center px-4 pb-4 pt-28 md:px-12 md:pb-12 md:pt-32 lg:px-16 lg:pb-16 lg:pt-36">
         
+        {/* Fixed Title (Başından sonuna kadar) */}
+        <div className="relative z-30 text-center px-4 mb-4 md:mb-8 shrink-0 w-full">
+          <h2 className="text-2xl md:text-4xl lg:text-5xl font-serif font-bold text-white mb-4 drop-shadow-lg">
+            {isTr ? 'Kontrollü Hata Simülasyon Sistemi' : 'Controlled Error Simulation System'}
+          </h2>
+          <div className="w-16 md:w-24 h-1 bg-[var(--color-kea-orange)] mx-auto" />
+        </div>
+
         <div className="relative w-full h-full max-w-[1600px] mx-auto flex items-center justify-center">
           
           {/* VIDEO LAYER */}
