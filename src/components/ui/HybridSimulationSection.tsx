@@ -93,6 +93,9 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
 
         <div className="relative w-full h-full max-w-[1600px] mx-auto flex items-center justify-center">
           
+          {/* Ambient Glow behind the video */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] max-w-4xl h-[80%] bg-[var(--color-kea-light)]/10 blur-[100px] rounded-full pointer-events-none z-0" />
+
           {/* VIDEO LAYER */}
           <motion.div 
             style={{ 
@@ -100,7 +103,7 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
               opacity: isVideoHidden ? 0 : 1,
               pointerEvents: isVideoHidden ? 'none' : 'auto'
             }}
-            className="absolute inset-0 flex items-center justify-center transition-opacity duration-500"
+            className="absolute inset-0 flex items-center justify-center transition-opacity duration-500 z-10"
           >
             <div 
               className="relative w-full h-full rounded-[2rem] overflow-hidden shadow-2xl bg-[var(--color-kea-navy)] flex-shrink-0"
@@ -117,10 +120,7 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
                 playsInline
                 preload="auto"
               />
-              {/* Edge Vignette / Smooth Blending Overlay */}
-              <div className="absolute inset-0 pointer-events-none shadow-[inset_0_0_80px_30px_var(--color-kea-navy)] z-10" />
-              <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle,transparent_40%,var(--color-kea-navy)_110%)] z-10" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-kea-navy)]/60 via-transparent to-transparent pointer-events-none z-10" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-kea-navy)]/30 to-transparent pointer-events-none" />
               
               {/* Logo Overlay */}
               <div className="absolute bottom-0 right-10 md:bottom-0 md:right-14 w-14 md:w-20 z-10 opacity-60 hover:opacity-100 transition-opacity duration-500 pointer-events-auto drop-shadow-lg translate-y-1 md:translate-y-2">
