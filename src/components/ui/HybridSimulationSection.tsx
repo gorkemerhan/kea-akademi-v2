@@ -137,7 +137,7 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
             }}
             className="absolute inset-0 flex flex-col items-center justify-center z-20 pt-2 md:pt-8 pb-2 transition-opacity duration-700 delay-100"
           >
-            <div className="w-full max-w-5xl bg-[var(--color-kea-petrol)]/90 backdrop-blur-xl border border-white/10 rounded-[2.5rem] p-5 md:p-8 shadow-[0_0_80px_rgba(0,0,0,0.6)] flex flex-col items-center">
+            <div className="w-full max-w-5xl bg-[var(--color-kea-pink)]/90 backdrop-blur-xl border border-pink-400/20 rounded-[2.5rem] p-5 md:p-8 shadow-[0_0_80px_rgba(213,56,96,0.4)] flex flex-col items-center">
               
               <p className="text-base md:text-lg text-white/95 font-medium leading-relaxed mb-6 md:mb-8 text-center max-w-4xl">
                 {isTr 
