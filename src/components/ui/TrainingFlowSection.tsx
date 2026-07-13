@@ -104,7 +104,7 @@ export default function TrainingFlowSection({ isTr }: TrainingFlowSectionProps) 
                 >
                   
                   {/* Glowing Node / Dot */}
-                  <div className={`absolute top-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-4 border-[var(--color-kea-light)] shadow-md bg-[var(--color-kea-petrol)] left-[21px] md:left-auto ${isEven ? 'md:-right-[12px]' : 'md:-left-[12px]'}`} />
+                  <div className={`absolute top-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-4 border-[var(--color-kea-light)] shadow-md bg-[var(--color-kea-petrol)] left-[20px] ${isEven ? 'md:left-auto md:-right-[12px]' : 'md:right-auto md:-left-[12px]'}`} />
 
                   {/* Card Content */}
                   <div className="bg-white rounded-2xl p-5 md:p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow w-full">
