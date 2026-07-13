@@ -86,7 +86,7 @@ export default function TrainingFlowSection({ isTr }: TrainingFlowSectionProps) 
         />
 
         {/* TIMELINE STEPS */}
-        <div className="relative z-20 flex flex-col gap-6 md:gap-8">
+        <div className="relative z-20 flex flex-col gap-3 md:gap-4">
           {steps.map((step, idx) => {
             const isEven = idx % 2 === 0
             const stepNum = idx + 1
@@ -107,14 +107,14 @@ export default function TrainingFlowSection({ isTr }: TrainingFlowSectionProps) 
                   <div className={`absolute top-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-4 border-[var(--color-kea-light)] shadow-md bg-[var(--color-kea-petrol)] left-[20px] ${isEven ? 'md:left-auto md:-right-[12px]' : 'md:right-auto md:-left-[12px]'}`} />
 
                   {/* Card Content */}
-                  <div className="bg-white rounded-2xl p-5 md:p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow w-full">
-                    <span className="text-[var(--color-kea-petrol)] font-bold text-sm md:text-base tracking-widest uppercase mb-2 block">
+                  <div className="bg-[var(--color-kea-navy)] rounded-2xl p-5 md:p-6 shadow-lg border border-white/10 hover:shadow-xl transition-shadow w-full">
+                    <span className="text-emerald-400 font-bold text-sm md:text-base tracking-widest uppercase mb-2 block">
                       {isTr ? `ADIM ${stepNum}` : `STEP ${stepNum}`}
                     </span>
-                    <h3 className="text-xl md:text-2xl font-semibold text-[var(--color-kea-navy)] mb-3">
+                    <h3 className="text-xl md:text-2xl font-semibold text-white mb-3">
                       {isTr ? step.tr.title : step.en.title}
                     </h3>
-                    <p className="text-gray-600 leading-relaxed text-sm md:text-base">
+                    <p className="text-white/80 leading-relaxed text-sm md:text-base">
                       {isTr ? step.tr.desc : step.en.desc}
                     </p>
                   </div>
