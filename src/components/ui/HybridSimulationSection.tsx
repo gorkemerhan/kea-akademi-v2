@@ -113,33 +113,33 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
           {/* TEXT LAYER */}
           <motion.div 
             style={{ opacity: textOpacity, y: textY }}
-            className="absolute inset-0 flex flex-col items-center justify-center pointer-events-auto z-20 pt-8 md:pt-16 pb-4"
+            className="absolute inset-0 flex flex-col items-center justify-center pointer-events-auto z-20 pt-2 md:pt-8 pb-2"
           >
-            <div className="w-full max-w-5xl bg-[#001726] border-2 border-[#002b4a] rounded-[2.5rem] p-8 md:p-12 shadow-[0_0_80px_rgba(0,0,0,0.6)] flex flex-col items-center max-h-full overflow-y-auto">
+            <div className="w-full max-w-5xl bg-[#001726] border-2 border-[#002b4a] rounded-[2.5rem] p-5 md:p-8 shadow-[0_0_80px_rgba(0,0,0,0.6)] flex flex-col items-center">
               
-              <p className="text-base md:text-lg text-white/95 font-medium leading-relaxed mb-10 text-center max-w-4xl">
+              <p className="text-base md:text-lg text-white/95 font-medium leading-relaxed mb-6 md:mb-8 text-center max-w-4xl">
                 {isTr 
                   ? 'KEA’nın yenilikçi eğitim altyapısında, üretim süreçlerine kontrollü ve güvenli şekilde hata senaryoları uygulanmaktadır. Amaç, katılımcıların gerçek üretim ortamlarında karşılaşabilecekleri problemleri yaşayarak öğrenmeleridir.'
                   : 'In KEA’s innovative training infrastructure, error scenarios are applied to production processes in a controlled and safe manner. The aim is for participants to learn by experiencing the problems they may encounter in real production environments.'}
               </p>
 
-              <div className="w-full mb-12">
-                <h3 className="text-xl md:text-2xl font-serif font-bold text-white text-center mb-8">
+              <div className="w-full mb-6 md:mb-8">
+                <h3 className="text-xl md:text-2xl font-serif font-bold text-white text-center mb-4 md:mb-6">
                   {isTr ? 'Simüle Edilen Başlıca Hatalar' : 'Main Simulated Errors'}
                 </h3>
                 
                 {/* 3 Satırlık Bullets Listesi (12 item / 4 Kolon = 3 Satır) */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-5 gap-x-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-3 gap-x-4">
                   {errors.map((error, idx) => (
-                    <div key={idx} className="flex items-center gap-3">
-                      <div className="w-2.5 h-2.5 rounded-full bg-[var(--color-kea-orange)] shrink-0" />
+                    <div key={idx} className="flex items-center gap-2">
+                      <div className="w-2 h-2 rounded-full bg-[var(--color-kea-orange)] shrink-0" />
                       <span className="text-white/90 font-medium text-sm md:text-base leading-snug">{error}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="w-full max-w-2xl bg-[#002236] border border-[var(--color-kea-orange)]/30 rounded-xl p-4 text-center mt-4">
+              <div className="w-full max-w-2xl bg-[#002236] border border-[var(--color-kea-orange)]/30 rounded-xl p-3 md:p-4 text-center mt-2">
                 <p className="text-sm md:text-base text-white/80 font-light">
                   {isTr 
                     ? 'Her senaryo tek değişken prensibine göre oluşturulur. Böylece sebep–sonuç ilişkisi net şekilde gözlemlenebilir.'
