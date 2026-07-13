@@ -75,8 +75,8 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
   const videoOpacity = useTransform(scrollYProgress, [0.7, 0.8, 1], [1, 0, 0])
   const videoScale = useTransform(scrollYProgress, [0.7, 0.8, 1], [1, 0.8, 0.8])
 
-  // Text Container Fading (0.8 to 0.95, and stays fully visible)
-  const textOpacity = useTransform(scrollYProgress, [0.8, 0.95, 1], [0, 1, 1])
+  // Text Container Fading (0.8 to 1.0)
+  const textOpacity = useTransform(scrollYProgress, [0.8, 1], [0, 1])
 
   return (
     <section ref={containerRef} className="relative h-[500vh] bg-[var(--color-kea-navy)]">
