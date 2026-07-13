@@ -227,7 +227,7 @@ export default function ModelFabrikaClient() {
       <HybridSimulationSection isTr={isTr} />
 
       {/* Spacer to isolate scroll timing and provide a reading buffer */}
-      <div className="w-full h-[30vh] bg-[var(--color-kea-navy)] pointer-events-none" />
+      <div className="w-full h-[5vh] bg-[var(--color-kea-navy)] pointer-events-none" />
 
       {/* 5. AI Defect Analysis Cinematic Scroll Sequence */}
       <CinematicAiSection isTr={isTr} />
