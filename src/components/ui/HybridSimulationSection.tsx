@@ -93,9 +93,6 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
 
         <div className="relative w-full h-full max-w-[1600px] mx-auto flex items-center justify-center">
           
-          {/* Ambient Glow behind the video */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] max-w-4xl h-[80%] bg-[var(--color-kea-light)]/10 blur-[100px] rounded-full pointer-events-none z-0" />
-
           {/* VIDEO LAYER */}
           <motion.div 
             style={{ 
