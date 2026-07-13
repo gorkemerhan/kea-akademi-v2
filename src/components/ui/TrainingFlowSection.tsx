@@ -120,6 +120,32 @@ export default function TrainingFlowSection({ isTr }: TrainingFlowSectionProps) 
           })}
         </div>
 
+        {/* CONCLUSION (Sonuç) */}
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, margin: "-10% 0px -10% 0px" }}
+          transition={{ duration: 0.8, type: "spring", bounce: 0.3 }}
+          className="relative z-20 mt-24 md:mt-32 max-w-4xl mx-auto"
+        >
+          <div className="bg-[var(--color-kea-navy)] rounded-[2rem] p-8 md:p-12 shadow-2xl border border-[var(--color-kea-petrol)]/40 relative overflow-hidden text-center">
+            {/* Subtle glow background */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-kea-petrol)]/10 to-transparent pointer-events-none" />
+            
+            <div className="relative z-10 flex flex-col items-center">
+              <div className="w-16 h-1.5 bg-gradient-to-r from-[var(--color-kea-petrol)] to-emerald-400 rounded-full mb-6" />
+              <h3 className="text-2xl md:text-3xl font-serif font-bold text-white mb-6">
+                {isTr ? "Sonuç" : "Conclusion"}
+              </h3>
+              <p className="text-lg md:text-xl text-white/90 leading-relaxed font-light">
+                {isTr 
+                  ? "Katılımcılar hataları ezberlemez; hatayı görür, yaşar, analiz eder ve çözer. Bu yaklaşım, KEA’yı emaye teknolojilerinde dünyanın ilk uygulamalı hata simülasyon ve problem çözme eğitim merkezlerinden biri haline getirmektedir."
+                  : "Participants do not memorize errors; they see, experience, analyze, and solve the error. This approach makes KEA one of the world's first applied defect simulation and problem-solving training centers in enamel technologies."}
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
       </div>
     </section>
   )
