@@ -103,7 +103,7 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
             className="absolute inset-0 flex items-center justify-center transition-opacity duration-500"
           >
             <div 
-              className="relative w-full h-full rounded-[2rem] overflow-hidden shadow-2xl bg-[var(--color-kea-navy)] flex-shrink-0"
+              className="relative w-full h-full rounded-[2rem] overflow-hidden shadow-[0_0_50px_rgba(255,107,0,0.15)] bg-[var(--color-kea-navy)] flex-shrink-0 border-4 border-[var(--color-kea-orange)]"
               style={{
                 maxWidth: 'min(100%, calc((100vh - 12rem) * 16 / 9))',
                 maxHeight: 'min(100%, calc(100vw * 9 / 16))'
