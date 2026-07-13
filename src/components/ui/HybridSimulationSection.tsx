@@ -50,10 +50,10 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
     offset: ["start start", "end end"]
   })
 
-  // Scrub Video (0 to 0.6)
+  // Scrub Video (0 to 0.7)
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (videoRef.current && duration > 0) {
-      const progress = Math.min(latest / 0.6, 1)
+      const progress = Math.min(latest / 0.7, 1)
       const targetTime = progress * duration
       
       requestAnimationFrame(() => {
@@ -64,15 +64,22 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
     }
   })
 
-  // Video Container Fading (0.6 to 0.7, and stays hidden)
-  const videoOpacity = useTransform(scrollYProgress, [0.6, 0.7, 1], [1, 0, 0])
-  const videoScale = useTransform(scrollYProgress, [0.6, 0.7, 1], [1, 0.8, 0.8])
+  const handleLoadedMetadata = () => {
+    if (videoRef.current) {
+      setDuration(videoRef.current.duration)
+      videoRef.current.pause()
+    }
+  }
 
-  // Text Container Fading (0.7 to 0.8, and stays fully visible)
-  const textOpacity = useTransform(scrollYProgress, [0.7, 0.8, 1], [0, 1, 1])
+  // Video Container Fading (0.7 to 0.8, and stays hidden)
+  const videoOpacity = useTransform(scrollYProgress, [0.7, 0.8, 1], [1, 0, 0])
+  const videoScale = useTransform(scrollYProgress, [0.7, 0.8, 1], [1, 0.8, 0.8])
+
+  // Text Container Fading (0.8 to 0.95, and stays fully visible)
+  const textOpacity = useTransform(scrollYProgress, [0.8, 0.95, 1], [0, 1, 1])
 
   return (
-    <section ref={containerRef} className="relative h-[600vh] bg-[var(--color-kea-navy)]">
+    <section ref={containerRef} className="relative h-[500vh] bg-[var(--color-kea-navy)]">
       <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center px-4 pb-4 pt-28 md:px-12 md:pb-12 md:pt-32 lg:px-16 lg:pb-16 lg:pt-36">
         
         {/* Fixed Title (Başından sonuna kadar) */}
@@ -160,4 +167,3 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
     </section>
   )
 }
-// Trigger HMR
