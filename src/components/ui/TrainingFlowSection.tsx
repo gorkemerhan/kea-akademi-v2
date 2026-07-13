@@ -59,7 +59,7 @@ export default function TrainingFlowSection({ isTr }: TrainingFlowSectionProps) 
   })
 
   return (
-    <section ref={containerRef} className="relative w-full bg-[var(--color-kea-light)] py-24 md:py-32 overflow-hidden">
+    <section ref={containerRef} className="relative w-full bg-[var(--color-kea-light)] py-16 md:py-20 overflow-hidden">
       
       {/* Background Watermark Logo */}
       <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none overflow-hidden">
@@ -67,7 +67,7 @@ export default function TrainingFlowSection({ isTr }: TrainingFlowSectionProps) 
       </div>
 
       {/* Title */}
-      <div className="max-w-7xl mx-auto px-4 md:px-8 text-center mb-24 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 text-center mb-16 relative z-10">
         <h2 className="text-3xl md:text-5xl font-serif font-bold text-[var(--color-kea-navy)] mb-6">
           {isTr ? 'Eğitim Akışı' : 'Training Flow'}
         </h2>
@@ -86,7 +86,7 @@ export default function TrainingFlowSection({ isTr }: TrainingFlowSectionProps) 
         />
 
         {/* TIMELINE STEPS */}
-        <div className="relative z-20 flex flex-col gap-12 md:gap-24">
+        <div className="relative z-20 flex flex-col gap-6 md:gap-8">
           {steps.map((step, idx) => {
             const isEven = idx % 2 === 0
             const stepNum = idx + 1
@@ -107,7 +107,7 @@ export default function TrainingFlowSection({ isTr }: TrainingFlowSectionProps) 
                   <div className={`absolute top-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-4 border-[var(--color-kea-light)] shadow-md bg-[var(--color-kea-petrol)] left-[21px] md:left-auto ${isEven ? 'md:-right-[12px]' : 'md:-left-[12px]'}`} />
 
                   {/* Card Content */}
-                  <div className="bg-white rounded-2xl p-6 md:p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow w-full">
+                  <div className="bg-white rounded-2xl p-5 md:p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow w-full">
                     <span className="text-[var(--color-kea-petrol)] font-bold text-sm md:text-base tracking-widest uppercase mb-2 block">
                       {isTr ? `ADIM ${stepNum}` : `STEP ${stepNum}`}
                     </span>
@@ -131,7 +131,7 @@ export default function TrainingFlowSection({ isTr }: TrainingFlowSectionProps) 
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, margin: "-10% 0px -10% 0px" }}
           transition={{ duration: 0.8, type: "spring", bounce: 0.3 }}
-          className="relative z-20 mt-24 md:mt-32 max-w-4xl mx-auto"
+          className="relative z-20 mt-16 md:mt-20 max-w-4xl mx-auto"
         >
           <div className="bg-[var(--color-kea-navy)] rounded-[2rem] p-8 md:p-12 shadow-2xl border border-[var(--color-kea-petrol)]/40 relative overflow-hidden text-center">
             {/* Subtle glow background */}
