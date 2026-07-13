@@ -165,26 +165,7 @@ export default function ModelFabrikaClient() {
         <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white to-transparent opacity-50 pointer-events-none" />
         
         <div className="container mx-auto px-4 md:px-8 relative z-10">
-          <motion.div 
-            {...fadeInUp}
-            className="max-w-4xl mx-auto text-center mb-16"
-          >
-            <h2 className="text-sm font-bold text-[var(--color-kea-petrol)] mb-4 tracking-widest uppercase">
-              {isTr ? 'KEA Eğitim Felsefesi' : 'KEA Training Philosophy'}
-            </h2>
-            
-            <div className="relative inline-block px-8 md:px-12">
-              <span className="absolute top-0 left-0 text-5xl md:text-6xl text-[var(--color-kea-orange)]/20 font-serif leading-none">"</span>
-              <p className="text-xl md:text-2xl font-serif font-bold text-[var(--color-kea-navy)] leading-snug italic relative z-10">
-                {isTr 
-                  ? 'Bilgiyi öğrenmek yeterli değildir. Bilgiyi uygulayabilmek, analiz edebilmek ve geliştirebilmek gerçek uzmanlığı oluşturur.'
-                  : 'Learning knowledge is not enough. Being able to apply, analyze, and develop knowledge creates true expertise.'}
-              </p>
-              <span className="absolute bottom-0 right-0 text-5xl md:text-6xl text-[var(--color-kea-orange)]/20 font-serif leading-none">"</span>
-            </div>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1400px] mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1400px] mx-auto mb-16">
             {methodologies.map((mod, i) => {
               const Icon = mod.icon
               return (
@@ -225,6 +206,25 @@ export default function ModelFabrikaClient() {
               )
             })}
           </div>
+
+          <motion.div 
+            {...fadeInUp}
+            className="max-w-4xl mx-auto text-center"
+          >
+            <h2 className="text-sm font-bold text-[var(--color-kea-petrol)] mb-4 tracking-widest uppercase">
+              {isTr ? 'KEA Eğitim Felsefesi' : 'KEA Training Philosophy'}
+            </h2>
+            
+            <div className="relative inline-block px-8 md:px-12">
+              <span className="absolute top-0 left-0 text-5xl md:text-6xl text-[var(--color-kea-orange)]/20 font-serif leading-none">"</span>
+              <p className="text-xl md:text-2xl font-serif font-bold text-[var(--color-kea-navy)] leading-snug italic relative z-10">
+                {isTr 
+                  ? 'Bilgiyi öğrenmek yeterli değildir. Bilgiyi uygulayabilmek, analiz edebilmek ve geliştirebilmek gerçek uzmanlığı oluşturur.'
+                  : 'Learning knowledge is not enough. Being able to apply, analyze, and develop knowledge creates true expertise.'}
+              </p>
+              <span className="absolute bottom-0 right-0 text-5xl md:text-6xl text-[var(--color-kea-orange)]/20 font-serif leading-none">"</span>
+            </div>
+          </motion.div>
         </div>
       </section>
 
