@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { useLocale } from 'next-intl'
 import { Settings, Target, Flame, Lightbulb, CheckCircle2 } from 'lucide-react'
-import ScrollDrivenVideo from '@/components/ui/ScrollDrivenVideo'
+import HybridSimulationSection from '@/components/ui/HybridSimulationSection'
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -224,8 +224,8 @@ export default function ModelFabrikaClient() {
         </div>
       </section>
 
-      {/* 4. Scroll-Driven Video Animation */}
-      <ScrollDrivenVideo src="/videos/Scroll-video.mp4" heightMultiplier={4} />
+      {/* 4. Hybrid Scroll-Driven Animation Section */}
+      <HybridSimulationSection isTr={isTr} />
     </>
   )
 }
