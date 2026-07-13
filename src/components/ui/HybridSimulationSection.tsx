@@ -51,10 +51,19 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
   })
 
   const [debugProgress, setDebugProgress] = useState(0)
+  const [isVideoHidden, setIsVideoHidden] = useState(false)
 
   // Scrub Video (0 to 0.6)
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     setDebugProgress(latest)
+    
+    // Explicitly hide video and show text after 0.65
+    if (latest >= 0.65) {
+      if (!isVideoHidden) setIsVideoHidden(true)
+    } else {
+      if (isVideoHidden) setIsVideoHidden(false)
+    }
+
     if (videoRef.current && duration > 0) {
       const progress = Math.min(latest / 0.6, 1)
       const targetTime = progress * duration
@@ -67,12 +76,8 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
     }
   })
 
-  // Video Container Fading (0.6 to 0.7, and stays hidden)
-  const videoOpacity = useTransform(scrollYProgress, [0.6, 0.7, 1], [1, 0, 0])
-  const videoScale = useTransform(scrollYProgress, [0.6, 0.7, 1], [1, 0.8, 0.8])
-
-  // Text Container Fading (Cross-fades perfectly with video shrink)
-  const textOpacity = useTransform(scrollYProgress, [0.6, 0.7, 1], [0, 1, 1])
+  // Video Container Fading (Shrinks until 0.65, then explicitly hidden via state)
+  const videoScale = useTransform(scrollYProgress, [0.6, 0.65, 1], [1, 0.8, 0.8])
 
   return (
     <section ref={containerRef} className="relative z-50 h-[600vh] bg-[var(--color-kea-navy)]">
@@ -95,8 +100,12 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
           
           {/* VIDEO LAYER */}
           <motion.div 
-            style={{ opacity: videoOpacity, scale: videoScale }}
-            className="absolute inset-0 flex items-center justify-center"
+            style={{ 
+              scale: videoScale,
+              opacity: isVideoHidden ? 0 : 1,
+              pointerEvents: isVideoHidden ? 'none' : 'auto'
+            }}
+            className="absolute inset-0 flex items-center justify-center transition-opacity duration-500"
           >
             <div 
               className="relative w-full h-full rounded-[2rem] overflow-hidden shadow-2xl bg-[var(--color-kea-navy)] flex-shrink-0"
@@ -123,9 +132,12 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
           </motion.div>
 
           {/* TEXT LAYER */}
-          <motion.div 
-            style={{ opacity: textOpacity }}
-            className="absolute inset-0 flex flex-col items-center justify-center pointer-events-auto z-20 pt-2 md:pt-8 pb-2"
+          <div 
+            style={{ 
+              opacity: isVideoHidden ? 1 : 0,
+              pointerEvents: isVideoHidden ? 'auto' : 'none'
+            }}
+            className="absolute inset-0 flex flex-col items-center justify-center z-20 pt-2 md:pt-8 pb-2 transition-opacity duration-700 delay-100"
           >
             <div className="w-full max-w-5xl bg-[#001726] border-2 border-[#002b4a] rounded-[2.5rem] p-5 md:p-8 shadow-[0_0_80px_rgba(0,0,0,0.6)] flex flex-col items-center">
               
@@ -161,7 +173,7 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
               </div>
 
             </div>
-          </motion.div>
+          </div>
 
         </div>
       </div>
