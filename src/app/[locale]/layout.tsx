@@ -40,7 +40,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${libreBaskerville.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-[var(--color-kea-light)] text-[var(--color-kea-navy)] overflow-x-hidden">
+      <body className="min-h-full flex flex-col font-sans bg-[var(--color-kea-light)] text-[var(--color-kea-navy)]">
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>
