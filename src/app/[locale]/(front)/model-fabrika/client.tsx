@@ -74,24 +74,28 @@ export default function ModelFabrikaClient() {
     <>
       {/* Standard Site Hero Section */}
       <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 bg-[var(--color-kea-navy)] overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-tl from-[var(--color-kea-navy)]/95 to-[#002842]/90 z-10" />
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070')] bg-cover bg-center opacity-20" />
+        <div className="absolute inset-0">
+          <img src="/images/home.jpg" alt="Model Fabrika" className="w-full h-full object-cover opacity-60 mix-blend-overlay" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-kea-navy)] via-[var(--color-kea-navy)]/80 to-[var(--color-kea-navy)]/40" />
+        </div>
         
         <div className="container mx-auto px-4 md:px-8 relative z-20 text-center">
           <motion.h1 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-5xl md:text-6xl font-serif font-bold text-white mb-8"
+            className="text-5xl md:text-6xl font-serif font-bold text-white mb-8 drop-shadow-md"
           >
             {isTr ? 'Model Fabrika' : 'Model Factory'}
           </motion.h1>
-          <div className="w-24 h-1 bg-[var(--color-kea-orange)] mx-auto mb-8" />
+          <div className="w-24 h-1 bg-[var(--color-kea-orange)] mx-auto rounded-full shadow-lg shadow-[var(--color-kea-orange)]/50" />
         </div>
       </section>
 
       {/* 1. Split Layout Section */}
       <section className="bg-white py-16 md:py-24 relative overflow-hidden">
+        {/* Subtle dot pattern background */}
+        <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] opacity-50" />
         <div className="container mx-auto px-4 md:px-8 relative z-10">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
             
@@ -155,33 +159,31 @@ export default function ModelFabrikaClient() {
         </div>
       </section>
 
-      {/* 2. Philosophy Quote Section */}
-      <section className="py-12 md:py-16 bg-[var(--color-kea-light)] relative z-20">
-        <div className="container mx-auto px-4 md:px-8">
+      {/* 2 & 3. Philosophy Quote & Methodology Cards (Merged for compactness) */}
+      <section className="pt-16 pb-20 md:pt-20 md:pb-24 bg-[var(--color-kea-light)] relative z-20 overflow-hidden">
+        {/* Decorative background element */}
+        <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white to-transparent opacity-50 pointer-events-none" />
+        
+        <div className="container mx-auto px-4 md:px-8 relative z-10">
           <motion.div 
             {...fadeInUp}
-            className="max-w-4xl mx-auto text-center"
+            className="max-w-4xl mx-auto text-center mb-16"
           >
-            <h2 className="text-xl md:text-2xl font-bold text-[var(--color-kea-petrol)] mb-6 tracking-widest uppercase text-sm">
-              {isTr ? '• KEA Eğitim Felsefesi •' : '• KEA Training Philosophy •'}
+            <h2 className="text-sm font-bold text-[var(--color-kea-petrol)] mb-4 tracking-widest uppercase">
+              {isTr ? 'KEA Eğitim Felsefesi' : 'KEA Training Philosophy'}
             </h2>
             
-            <div className="relative inline-block">
-              <span className="absolute -top-8 -left-6 md:-left-10 text-6xl md:text-7xl text-[var(--color-kea-orange)]/20 font-serif leading-none">"</span>
-              <p className="text-2xl md:text-3xl font-serif font-bold text-[var(--color-kea-navy)] leading-snug italic relative z-10 px-4 md:px-8">
+            <div className="relative inline-block px-8 md:px-12">
+              <span className="absolute top-0 left-0 text-5xl md:text-6xl text-[var(--color-kea-orange)]/20 font-serif leading-none">"</span>
+              <p className="text-xl md:text-2xl font-serif font-bold text-[var(--color-kea-navy)] leading-snug italic relative z-10">
                 {isTr 
                   ? 'Bilgiyi öğrenmek yeterli değildir. Bilgiyi uygulayabilmek, analiz edebilmek ve geliştirebilmek gerçek uzmanlığı oluşturur.'
                   : 'Learning knowledge is not enough. Being able to apply, analyze, and develop knowledge creates true expertise.'}
               </p>
-              <span className="absolute -bottom-10 -right-4 md:-right-6 text-6xl md:text-7xl text-[var(--color-kea-orange)]/20 font-serif leading-none">"</span>
+              <span className="absolute bottom-0 right-0 text-5xl md:text-6xl text-[var(--color-kea-orange)]/20 font-serif leading-none">"</span>
             </div>
           </motion.div>
-        </div>
-      </section>
 
-      {/* 3. Methodology Cards Section */}
-      <section className="py-24 bg-[var(--color-kea-light)]">
-        <div className="container mx-auto px-4 md:px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1400px] mx-auto">
             {methodologies.map((mod, i) => {
               const Icon = mod.icon

@@ -80,8 +80,10 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
   const videoScale = useTransform(scrollYProgress, [0.76, 0.8, 1], [1, 0.8, 0.8])
 
   return (
-    <section ref={containerRef} className="relative z-50 h-[500vh] bg-[var(--color-kea-navy)]">
-      <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center px-4 pb-4 pt-28 md:px-12 md:pb-12 md:pt-32 lg:px-16 lg:pb-16 lg:pt-36">
+    <section ref={containerRef} className="relative z-50 h-[500vh] bg-gradient-to-b from-[var(--color-kea-navy)] to-[#001c26]">
+      <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center px-4 pb-4 pt-28 md:px-12 md:pb-12 md:pt-32 lg:px-16 lg:pb-16 lg:pt-36 relative">
+        {/* Decorative subtle light rays in the background */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80vw] h-[80vw] bg-[var(--color-kea-petrol)]/10 blur-[120px] rounded-full pointer-events-none" />
         
         {/* Fixed Title (Başından sonuna kadar) */}
         <div className="relative z-30 text-center px-4 mb-10 md:mb-20 shrink-0 w-full">
@@ -134,9 +136,12 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
             }}
             className="absolute inset-0 flex flex-col items-center justify-center z-20 pt-2 md:pt-8 pb-2 transition-opacity duration-700 delay-100"
           >
-            <div className="w-full max-w-5xl bg-[#001726] border-2 border-[#002b4a] rounded-[2.5rem] p-5 md:p-8 shadow-[0_0_80px_rgba(0,0,0,0.6)] flex flex-col items-center">
+            <div className="w-full max-w-5xl bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[2.5rem] p-6 md:p-12 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex flex-col items-center relative overflow-hidden">
               
-              <p className="text-base md:text-lg text-white/95 font-medium leading-relaxed mb-6 md:mb-8 text-center max-w-4xl">
+              {/* Internal subtle glow */}
+              <div className="absolute -top-40 -right-40 w-80 h-80 bg-[var(--color-kea-orange)]/10 blur-[80px] rounded-full pointer-events-none" />
+
+              <p className="text-base md:text-xl text-white/95 font-light leading-relaxed mb-8 md:mb-10 text-center max-w-4xl relative z-10">
                 {isTr 
                   ? 'KEA’nın yenilikçi eğitim altyapısında, üretim süreçlerine kontrollü ve güvenli şekilde hata senaryoları uygulanmaktadır. Amaç, katılımcıların gerçek üretim ortamlarında karşılaşabilecekleri problemleri yaşayarak öğrenmeleridir.'
                   : 'In KEA’s innovative training infrastructure, error scenarios are applied to production processes in a controlled and safe manner. The aim is for participants to learn by experiencing the problems they may encounter in real production environments.'}
