@@ -97,8 +97,8 @@ export default function CinematicAiSection({ isTr = true }: CinematicAiSectionPr
                 rotateZ: card.rot,
                 scale: card.scale,
               }}
-              // 12vw width, 55vh height ensures they are tall vertical cards initially, becoming wide/short when rotated
-              className="absolute w-[16vw] md:w-[12vw] h-[45vh] md:h-[55vh] rounded-3xl overflow-hidden shadow-2xl origin-center will-change-transform z-20 border-2 border-white/20"
+              // Increased height ensures they are much longer horizontally when rotated
+              className="absolute w-[16vw] md:w-[12vw] h-[55vh] md:h-[70vh] rounded-3xl overflow-hidden shadow-2xl origin-center will-change-transform z-20 border-2 border-white/20"
             >
               <Image 
                 src={`/images/ai-defects/defect-${idx + 1}.png`}
