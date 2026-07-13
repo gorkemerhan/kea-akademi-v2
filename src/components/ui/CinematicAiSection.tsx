@@ -25,25 +25,25 @@ export default function CinematicAiSection({ isTr = true }: CinematicAiSectionPr
 
   // --- CARD 1 (Far Left -> Mid-Top Right) ---
   const c1_x = useTransform(scrollYProgress, [0, 0.25, 0.45, 0.75], ["-60vw", "-25.5vw", "-25.5vw", "25vw"])
-  const c1_y = useTransform(scrollYProgress, [0.45, 0.75], ["15vh", "-15vh"])
+  const c1_y = useTransform(scrollYProgress, [0.45, 0.75], ["15vh", "-8vh"])
   const c1_rot = useTransform(scrollYProgress, [0.45, 0.75], [0, 90])
   const c1_scale = useTransform(scrollYProgress, [0.45, 0.75], [1, 0.7])
 
   // --- CARD 2 (Center Left -> Mid-Top Right) ---
   const c2_x = useTransform(scrollYProgress, [0, 0.25, 0.45, 0.75], ["-60vw", "-8.5vw", "-8.5vw", "25vw"])
-  const c2_y = useTransform(scrollYProgress, [0.45, 0.75], ["15vh", "5vh"])
+  const c2_y = useTransform(scrollYProgress, [0.45, 0.75], ["15vh", "8vh"])
   const c2_rot = useTransform(scrollYProgress, [0.45, 0.75], [0, 90])
   const c2_scale = useTransform(scrollYProgress, [0.45, 0.75], [1, 0.7])
 
   // --- CARD 3 (Center Right -> Mid-Bottom Right) ---
   const c3_x = useTransform(scrollYProgress, [0, 0.25, 0.45, 0.75], ["60vw", "8.5vw", "8.5vw", "25vw"])
-  const c3_y = useTransform(scrollYProgress, [0.45, 0.75], ["15vh", "25vh"])
+  const c3_y = useTransform(scrollYProgress, [0.45, 0.75], ["15vh", "24vh"])
   const c3_rot = useTransform(scrollYProgress, [0.45, 0.75], [0, 90])
   const c3_scale = useTransform(scrollYProgress, [0.45, 0.75], [1, 0.7])
 
   // --- CARD 4 (Far Right -> Bottom Right) ---
   const c4_x = useTransform(scrollYProgress, [0, 0.25, 0.45, 0.75], ["60vw", "25.5vw", "25.5vw", "25vw"])
-  const c4_y = useTransform(scrollYProgress, [0.45, 0.75], ["15vh", "45vh"])
+  const c4_y = useTransform(scrollYProgress, [0.45, 0.75], ["15vh", "40vh"])
   const c4_rot = useTransform(scrollYProgress, [0.45, 0.75], [0, 90])
   const c4_scale = useTransform(scrollYProgress, [0.45, 0.75], [1, 0.7])
 
@@ -98,11 +98,11 @@ export default function CinematicAiSection({ isTr = true }: CinematicAiSectionPr
                 rotateZ: card.rot,
                 scale: card.scale,
               }}
-              // 15vw width, 50vh height ensures they are tall vertical cards initially
-              className="absolute w-[20vw] md:w-[15vw] h-[40vh] md:h-[50vh] rounded-3xl overflow-hidden shadow-2xl origin-center will-change-transform z-20 border-2 border-white/20"
+              // 12vw width, 55vh height ensures they are tall vertical cards initially, becoming wide/short when rotated
+              className="absolute w-[16vw] md:w-[12vw] h-[45vh] md:h-[55vh] rounded-3xl overflow-hidden shadow-2xl origin-center will-change-transform z-20 border-2 border-white/20"
             >
               <Image 
-                src="/images/AnimasyonResmi.png"
+                src={`/images/ai-defects/defect-${idx + 1}.png`}
                 alt={`AI Defect ${idx + 1}`}
                 fill
                 className="object-cover"
