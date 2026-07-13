@@ -13,7 +13,7 @@ export default function CinematicAiSection({ isTr = true }: CinematicAiSectionPr
   
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end end"]
+    offset: ["start end", "end end"]
   })
 
   // === TIMELINE ===
@@ -23,26 +23,26 @@ export default function CinematicAiSection({ isTr = true }: CinematicAiSectionPr
   // 0.7 -> 0.8: Text card fades in on Left
   // 0.8 -> 1.0: Hold final state
 
-  // --- CARD 1 (Far Left -> Top Right) ---
-  const c1_x = useTransform(scrollYProgress, [0, 0.3, 0.45, 0.75], ["-100vw", "-25.5vw", "-25.5vw", "25vw"])
+  // --- CARD 1 (Far Left -> Mid-Top Right) ---
+  const c1_x = useTransform(scrollYProgress, [0, 0.15, 0.45, 0.75], ["-60vw", "-25.5vw", "-25.5vw", "25vw"])
   const c1_y = useTransform(scrollYProgress, [0.45, 0.75], ["15vh", "-8vh"])
   const c1_rot = useTransform(scrollYProgress, [0.45, 0.75], [0, 90])
   const c1_scale = useTransform(scrollYProgress, [0.45, 0.75], [1, 0.75])
 
   // --- CARD 2 (Center Left -> Mid-Top Right) ---
-  const c2_x = useTransform(scrollYProgress, [0, 0.3, 0.45, 0.75], ["-100vw", "-8.5vw", "-8.5vw", "25vw"])
+  const c2_x = useTransform(scrollYProgress, [0, 0.15, 0.45, 0.75], ["-60vw", "-8.5vw", "-8.5vw", "25vw"])
   const c2_y = useTransform(scrollYProgress, [0.45, 0.75], ["15vh", "8vh"])
   const c2_rot = useTransform(scrollYProgress, [0.45, 0.75], [0, 90])
   const c2_scale = useTransform(scrollYProgress, [0.45, 0.75], [1, 0.75])
 
   // --- CARD 3 (Center Right -> Mid-Bottom Right) ---
-  const c3_x = useTransform(scrollYProgress, [0, 0.3, 0.45, 0.75], ["100vw", "8.5vw", "8.5vw", "25vw"])
+  const c3_x = useTransform(scrollYProgress, [0, 0.15, 0.45, 0.75], ["60vw", "8.5vw", "8.5vw", "25vw"])
   const c3_y = useTransform(scrollYProgress, [0.45, 0.75], ["15vh", "24vh"])
   const c3_rot = useTransform(scrollYProgress, [0.45, 0.75], [0, 90])
   const c3_scale = useTransform(scrollYProgress, [0.45, 0.75], [1, 0.75])
 
   // --- CARD 4 (Far Right -> Bottom Right) ---
-  const c4_x = useTransform(scrollYProgress, [0, 0.3, 0.45, 0.75], ["100vw", "25.5vw", "25.5vw", "25vw"])
+  const c4_x = useTransform(scrollYProgress, [0, 0.15, 0.45, 0.75], ["60vw", "25.5vw", "25.5vw", "25vw"])
   const c4_y = useTransform(scrollYProgress, [0.45, 0.75], ["15vh", "40vh"])
   const c4_rot = useTransform(scrollYProgress, [0.45, 0.75], [0, 90])
   const c4_scale = useTransform(scrollYProgress, [0.45, 0.75], [1, 0.75])
