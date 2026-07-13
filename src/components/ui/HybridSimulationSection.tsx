@@ -55,13 +55,13 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
     }
   }
 
-  // Video Container Fading (0.6 to 0.7)
-  const videoOpacity = useTransform(scrollYProgress, [0.6, 0.7], [1, 0])
-  const videoScale = useTransform(scrollYProgress, [0.6, 0.7], [1, 0.8])
+  // Video Container Fading (0.6 to 0.65)
+  const videoOpacity = useTransform(scrollYProgress, [0.6, 0.65], [1, 0])
+  const videoScale = useTransform(scrollYProgress, [0.6, 0.65], [1, 0.8])
 
-  // Text Container Fading (0.7 to 0.8)
-  const textOpacity = useTransform(scrollYProgress, [0.7, 0.8], [0, 1])
-  const textY = useTransform(scrollYProgress, [0.7, 0.8], [50, 0])
+  // Text Container Fading (0.65 to 0.75)
+  const textOpacity = useTransform(scrollYProgress, [0.65, 0.75], [0, 1])
+  const textY = useTransform(scrollYProgress, [0.65, 0.75], [50, 0])
 
   return (
     <section ref={containerRef} className="relative h-[600vh] bg-[var(--color-kea-navy)]">
@@ -105,11 +105,11 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
           {/* TEXT LAYER */}
           <motion.div 
             style={{ opacity: textOpacity, y: textY }}
-            className="absolute inset-0 flex flex-col items-center justify-center pointer-events-auto"
+            className="absolute inset-0 flex flex-col items-center justify-center pointer-events-auto py-4"
           >
-            <div className="w-full max-w-5xl bg-white/5 backdrop-blur-md border border-white/10 rounded-[2.5rem] p-8 md:p-12 shadow-2xl">
+            <div className="w-full max-w-5xl bg-[#001a2c] border border-white/10 rounded-[2.5rem] p-6 md:p-12 shadow-[0_0_50px_rgba(0,0,0,0.5)] max-h-full overflow-y-auto">
               
-              <p className="text-xl md:text-2xl text-white/90 font-light leading-relaxed mb-12 text-center">
+              <p className="text-lg md:text-2xl text-white/90 font-light leading-relaxed mb-8 md:mb-12 text-center">
                 {isTr 
                   ? 'KEA’nın yenilikçi eğitim altyapısında, üretim süreçlerine kontrollü ve güvenli şekilde hata senaryoları uygulanmaktadır. Amaç, katılımcıların gerçek üretim ortamlarında karşılaşabilecekleri problemleri yaşayarak öğrenmeleridir.'
                   : 'In KEA’s innovative training infrastructure, error scenarios are applied to production processes in a controlled and safe manner. The aim is for participants to learn by experiencing the problems they may encounter in real production environments.'}
