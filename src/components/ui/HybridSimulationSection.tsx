@@ -70,7 +70,6 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
 
   // Text Container Fading (0.7 to 0.8, and stays fully visible)
   const textOpacity = useTransform(scrollYProgress, [0.7, 0.8, 1], [0, 1, 1])
-  const textY = useTransform(scrollYProgress, [0.7, 0.8, 1], [50, 0, 0])
 
   return (
     <section ref={containerRef} className="relative h-[600vh] bg-[var(--color-kea-navy)]">
@@ -117,7 +116,7 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
 
           {/* TEXT LAYER */}
           <motion.div 
-            style={{ opacity: textOpacity, y: textY }}
+            style={{ opacity: textOpacity }}
             className="absolute inset-0 flex flex-col items-center justify-center pointer-events-auto z-20 pt-2 md:pt-8 pb-2"
           >
             <div className="w-full max-w-5xl bg-[#001726] border-2 border-[#002b4a] rounded-[2.5rem] p-5 md:p-8 shadow-[0_0_80px_rgba(0,0,0,0.6)] flex flex-col items-center">
