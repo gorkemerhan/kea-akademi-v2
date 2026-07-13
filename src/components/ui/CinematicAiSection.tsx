@@ -75,7 +75,7 @@ export default function CinematicAiSection({ isTr = true }: CinematicAiSectionPr
           
           {/* TEXT CARD (Slides in from Left, synced with images' final movement) */}
           <motion.div 
-            style={{ x: textX }}
+            style={{ x: textX, y: '16vh' }}
             className="absolute left-4 md:left-12 lg:left-[5vw] w-[90vw] md:w-[45vw] z-30"
           >
             <div className="bg-[var(--color-kea-navy)] rounded-[2rem] p-8 md:p-12 shadow-[0_0_40px_rgba(255,107,0,0.15)] border border-[var(--color-kea-orange)]/30 flex flex-col justify-center h-auto">
