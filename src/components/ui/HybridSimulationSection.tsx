@@ -53,19 +53,19 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
   const [debugProgress, setDebugProgress] = useState(0)
   const [isVideoHidden, setIsVideoHidden] = useState(false)
 
-  // Scrub Video (0 to 0.6)
+  // Scrub Video (0 to 0.8) -> 0.8 * 550vh = 440vh video scroll length
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     setDebugProgress(latest)
     
-    // Explicitly hide video and show text after 0.65
-    if (latest >= 0.65) {
+    // Explicitly hide video and show text after 0.85
+    if (latest >= 0.85) {
       if (!isVideoHidden) setIsVideoHidden(true)
     } else {
       if (isVideoHidden) setIsVideoHidden(false)
     }
 
     if (videoRef.current && duration > 0) {
-      const progress = Math.min(latest / 0.6, 1)
+      const progress = Math.min(latest / 0.8, 1)
       const targetTime = progress * duration
       
       requestAnimationFrame(() => {
@@ -76,11 +76,11 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
     }
   })
 
-  // Video Container Fading (Shrinks until 0.65, then explicitly hidden via state)
-  const videoScale = useTransform(scrollYProgress, [0.6, 0.65, 1], [1, 0.8, 0.8])
+  // Video Container Fading (Shrinks until 0.85, then explicitly hidden via state)
+  const videoScale = useTransform(scrollYProgress, [0.8, 0.85, 1], [1, 0.8, 0.8])
 
   return (
-    <section ref={containerRef} className="relative z-50 h-[600vh] bg-[var(--color-kea-navy)]">
+    <section ref={containerRef} className="relative z-50 h-[550vh] bg-[var(--color-kea-navy)]">
       <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center px-4 pb-4 pt-28 md:px-12 md:pb-12 md:pt-32 lg:px-16 lg:pb-16 lg:pt-36">
         
         {/* Fixed Title (Başından sonuna kadar) */}
