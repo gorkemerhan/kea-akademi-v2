@@ -100,7 +100,7 @@ export default function TrainingFlowSection({ isTr }: TrainingFlowSectionProps) 
                   whileInView={{ opacity: 1, x: 0, y: 0 }}
                   viewport={{ once: false, margin: "-20% 0px -20% 0px" }}
                   transition={{ duration: 0.6, type: "spring", bounce: 0.3 }}
-                  className={`relative w-full pl-20 md:pl-0 md:w-5/12 flex flex-col ${isEven ? 'md:items-end md:text-right' : 'md:items-start md:text-left'} ${isEven ? 'md:pr-16 md:ml-auto md:mr-[50%]' : 'md:pl-16 md:mr-auto md:ml-[50%]'}`}
+                  className={`relative w-full pl-20 md:pl-0 md:w-5/12 flex flex-col text-left ${isEven ? 'md:items-end' : 'md:items-start'} ${isEven ? 'md:pr-16 md:ml-auto md:mr-[50%]' : 'md:pl-16 md:mr-auto md:ml-[50%]'}`}
                 >
                   
                   {/* Glowing Node / Dot */}
