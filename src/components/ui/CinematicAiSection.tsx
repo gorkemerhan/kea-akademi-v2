@@ -24,35 +24,39 @@ export default function CinematicAiSection({ isTr = true }: CinematicAiSectionPr
   // 0.8 -> 1.0: Hold final state
 
   // --- CARD 1 (Far Left -> Mid-Top Right) ---
-  const c1_x = useTransform(scrollYProgress, [0, 0.25, 0.45, 0.75, 1], ["-60vw", "-25.5vw", "-25.5vw", "25vw", "25vw"])
-  const c1_y = useTransform(scrollYProgress, [0.45, 0.75, 1], ["5vh", "-8vh", "-8vh"])
+  const c1_x = useTransform(scrollYProgress, [0, 0.25, 0.45, 0.75, 1], ["-60vw", "-25.5vw", "-25.5vw", "20vw", "20vw"])
+  const c1_y = useTransform(scrollYProgress, [0.45, 0.75, 1], ["10vh", "-8vh", "-8vh"])
   const c1_rot = useTransform(scrollYProgress, [0.45, 0.75, 1], [0, 90, 90])
-  const c1_scale = useTransform(scrollYProgress, [0.45, 0.75, 1], [1, 0.7, 0.7])
+  const c1_scaleX = useTransform(scrollYProgress, [0.45, 0.75, 1], [1, 0.7, 0.7])
+  const c1_scaleY = useTransform(scrollYProgress, [0.45, 0.75, 1], [1, 0.95, 0.95])
 
   // --- CARD 2 (Center Left -> Mid-Top Right) ---
-  const c2_x = useTransform(scrollYProgress, [0, 0.25, 0.45, 0.75, 1], ["-60vw", "-8.5vw", "-8.5vw", "25vw", "25vw"])
-  const c2_y = useTransform(scrollYProgress, [0.45, 0.75, 1], ["5vh", "8vh", "8vh"])
+  const c2_x = useTransform(scrollYProgress, [0, 0.25, 0.45, 0.75, 1], ["-60vw", "-8.5vw", "-8.5vw", "20vw", "20vw"])
+  const c2_y = useTransform(scrollYProgress, [0.45, 0.75, 1], ["10vh", "8vh", "8vh"])
   const c2_rot = useTransform(scrollYProgress, [0.45, 0.75, 1], [0, 90, 90])
-  const c2_scale = useTransform(scrollYProgress, [0.45, 0.75, 1], [1, 0.7, 0.7])
+  const c2_scaleX = useTransform(scrollYProgress, [0.45, 0.75, 1], [1, 0.7, 0.7])
+  const c2_scaleY = useTransform(scrollYProgress, [0.45, 0.75, 1], [1, 0.95, 0.95])
 
   // --- CARD 3 (Center Right -> Mid-Bottom Right) ---
-  const c3_x = useTransform(scrollYProgress, [0, 0.25, 0.45, 0.75, 1], ["60vw", "8.5vw", "8.5vw", "25vw", "25vw"])
-  const c3_y = useTransform(scrollYProgress, [0.45, 0.75, 1], ["5vh", "24vh", "24vh"])
+  const c3_x = useTransform(scrollYProgress, [0, 0.25, 0.45, 0.75, 1], ["60vw", "8.5vw", "8.5vw", "20vw", "20vw"])
+  const c3_y = useTransform(scrollYProgress, [0.45, 0.75, 1], ["10vh", "24vh", "24vh"])
   const c3_rot = useTransform(scrollYProgress, [0.45, 0.75, 1], [0, 90, 90])
-  const c3_scale = useTransform(scrollYProgress, [0.45, 0.75, 1], [1, 0.7, 0.7])
+  const c3_scaleX = useTransform(scrollYProgress, [0.45, 0.75, 1], [1, 0.7, 0.7])
+  const c3_scaleY = useTransform(scrollYProgress, [0.45, 0.75, 1], [1, 0.95, 0.95])
 
   // --- CARD 4 (Far Right -> Bottom Right) ---
-  const c4_x = useTransform(scrollYProgress, [0, 0.25, 0.45, 0.75, 1], ["60vw", "25.5vw", "25.5vw", "25vw", "25vw"])
-  const c4_y = useTransform(scrollYProgress, [0.45, 0.75, 1], ["5vh", "40vh", "40vh"])
+  const c4_x = useTransform(scrollYProgress, [0, 0.25, 0.45, 0.75, 1], ["60vw", "25.5vw", "25.5vw", "20vw", "20vw"])
+  const c4_y = useTransform(scrollYProgress, [0.45, 0.75, 1], ["10vh", "40vh", "40vh"])
   const c4_rot = useTransform(scrollYProgress, [0.45, 0.75, 1], [0, 90, 90])
-  const c4_scale = useTransform(scrollYProgress, [0.45, 0.75, 1], [1, 0.7, 0.7])
+  const c4_scaleX = useTransform(scrollYProgress, [0.45, 0.75, 1], [1, 0.7, 0.7])
+  const c4_scaleY = useTransform(scrollYProgress, [0.45, 0.75, 1], [1, 0.95, 0.95])
 
   // Helper arrays for mapping in JSX
   const cards = [
-    { x: c1_x, y: c1_y, rot: c1_rot, scale: c1_scale },
-    { x: c2_x, y: c2_y, rot: c2_rot, scale: c2_scale },
-    { x: c3_x, y: c3_y, rot: c3_rot, scale: c3_scale },
-    { x: c4_x, y: c4_y, rot: c4_rot, scale: c4_scale }
+    { x: c1_x, y: c1_y, rot: c1_rot, scaleX: c1_scaleX, scaleY: c1_scaleY },
+    { x: c2_x, y: c2_y, rot: c2_rot, scaleX: c2_scaleX, scaleY: c2_scaleY },
+    { x: c3_x, y: c3_y, rot: c3_rot, scaleX: c3_scaleX, scaleY: c3_scaleY },
+    { x: c4_x, y: c4_y, rot: c4_rot, scaleX: c4_scaleX, scaleY: c4_scaleY }
   ]
 
   // --- TEXT CARD (Slides in from Left, synced with images' final movement) ---
@@ -95,10 +99,11 @@ export default function CinematicAiSection({ isTr = true }: CinematicAiSectionPr
                 x: card.x,
                 y: card.y,
                 rotateZ: card.rot,
-                scale: card.scale,
+                scaleX: card.scaleX,
+                scaleY: card.scaleY,
               }}
-              // Balanced height ensures they are longer horizontally but don't clip vertically
-              className="absolute w-[16vw] md:w-[12vw] h-[48vh] md:h-[58vh] rounded-3xl overflow-hidden shadow-2xl origin-center will-change-transform z-20 border-2 border-white/20"
+              // Restored original safe height to avoid vertical collisions, relying on scaleY for horizontal width
+              className="absolute w-[16vw] md:w-[12vw] h-[45vh] md:h-[55vh] rounded-3xl overflow-hidden shadow-2xl origin-center will-change-transform z-20 border-2 border-white/20"
             >
               <Image 
                 src={`/images/ai-defects/defect-${idx + 1}.png`}
