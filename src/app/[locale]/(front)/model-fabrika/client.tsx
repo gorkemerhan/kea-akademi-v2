@@ -6,6 +6,7 @@ import { useLocale } from 'next-intl'
 import { Settings, Target, Flame, Lightbulb, CheckCircle2 } from 'lucide-react'
 import HybridSimulationSection from '@/components/ui/HybridSimulationSection'
 import CinematicAiSection from '@/components/ui/CinematicAiSection'
+import TrainingFlowSection from '@/components/ui/TrainingFlowSection'
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -233,6 +234,9 @@ export default function ModelFabrikaClient() {
 
       {/* 5. AI Defect Analysis Cinematic Scroll Sequence */}
       <CinematicAiSection isTr={isTr} />
+
+      {/* 6. Training Flow Timeline (Natural Scroll) */}
+      <TrainingFlowSection isTr={isTr} />
 
     </>
   )
