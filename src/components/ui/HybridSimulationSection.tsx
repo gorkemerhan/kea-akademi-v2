@@ -117,7 +117,10 @@ export default function HybridSimulationSection({ isTr }: HybridSimulationSectio
                 playsInline
                 preload="auto"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-kea-navy)]/30 to-transparent pointer-events-none" />
+              {/* Edge Vignette / Smooth Blending Overlay */}
+              <div className="absolute inset-0 pointer-events-none shadow-[inset_0_0_80px_30px_var(--color-kea-navy)] z-10" />
+              <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle,transparent_40%,var(--color-kea-navy)_110%)] z-10" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-kea-navy)]/60 via-transparent to-transparent pointer-events-none z-10" />
               
               {/* Logo Overlay */}
               <div className="absolute bottom-0 right-10 md:bottom-0 md:right-14 w-14 md:w-20 z-10 opacity-60 hover:opacity-100 transition-opacity duration-500 pointer-events-auto drop-shadow-lg translate-y-1 md:translate-y-2">
