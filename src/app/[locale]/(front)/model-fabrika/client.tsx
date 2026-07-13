@@ -146,16 +146,13 @@ export default function ModelFabrikaClient() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="w-full lg:w-1/2"
             >
-              <div className="relative p-2 md:p-4 bg-white rounded-[2rem] shadow-2xl border border-gray-100 group">
-                <div className="absolute -inset-1 bg-gradient-to-tr from-[var(--color-kea-petrol)]/20 to-[var(--color-kea-orange)]/20 rounded-[2.2rem] blur-sm -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-gray-100/50">
-                  <Image 
-                    src="/images/model-fabrika.png" 
-                    alt="Model Fabrika"
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
+              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-gray-100 group">
+                <Image 
+                  src="/images/model-fabrika.png" 
+                  alt="Model Fabrika"
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
               </div>
             </motion.div>
 
