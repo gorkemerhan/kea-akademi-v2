@@ -41,14 +41,14 @@ const labels: Record<string, Record<string, string>> = {
     kea_what: 'KEA Nedir',
     mission: 'Misyon',
     vision: 'Vizyon',
-    overview: 'Emaye Genel Bakış',
+    overview: 'Emaye',
     overview_about: 'Emaye Nedir',
     overview_sector: 'Sektör Bilgileri',
     overview_world: 'Dünyada Emaye',
-    courses: 'Eğitim Programlarımız',
+    courses: 'Eğitimler',
     model_fabrika: 'Model Fabrika',
     universities: 'Üniversiteler',
-    organization: 'Organizasyon Şeması ve Tüzük',
+    organization: 'Organizasyon',
     apply: 'Uygula',
     contact: 'İletişim',
   },
@@ -58,14 +58,14 @@ const labels: Record<string, Record<string, string>> = {
     kea_what: 'What is KEA',
     mission: 'Mission',
     vision: 'Vision',
-    overview: 'Enamel Overview',
+    overview: 'Enamel',
     overview_about: 'What is Enamel',
     overview_sector: 'Sector Information',
     overview_world: 'Enamel in the World',
     courses: 'Courses',
     model_fabrika: 'Model Factory',
     universities: 'Universities',
-    organization: 'Organization Chart & Rules',
+    organization: 'Organization',
     apply: 'Apply',
     contact: 'Contact',
   }
@@ -148,7 +148,7 @@ export default function Navbar() {
               {link.subItems ? (
                 <Link
                   href={link.href}
-                  className={`flex items-center gap-1 font-medium transition-colors hover:text-[var(--color-kea-orange)] ${
+                  className={`flex items-center gap-1 font-medium whitespace-nowrap transition-colors hover:text-[var(--color-kea-orange)] ${
                     scrolled ? 'text-[var(--color-kea-navy)]' : 'text-white/90'
                   }`}
                 >
@@ -158,7 +158,7 @@ export default function Navbar() {
               ) : (
                 <Link
                   href={link.href}
-                  className={`flex items-center gap-1 font-medium transition-colors hover:text-[var(--color-kea-orange)] ${
+                  className={`flex items-center gap-1 font-medium whitespace-nowrap transition-colors hover:text-[var(--color-kea-orange)] ${
                     scrolled ? 'text-[var(--color-kea-navy)]' : 'text-white/90'
                   }`}
                 >
