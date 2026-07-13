@@ -55,9 +55,8 @@ export default function CinematicAiSection({ isTr = true }: CinematicAiSectionPr
     { x: c4_x, y: c4_y, rot: c4_rot, scale: c4_scale }
   ]
 
-  // --- TEXT CARD (Fades in on Left, without sliding) ---
-  const textOpacity = useTransform(scrollYProgress, [0.7, 0.75], [0, 1])
-  const textX = "0px"
+  // --- TEXT CARD (Slides in from Left, synced with images' final movement) ---
+  const textX = useTransform(scrollYProgress, [0.45, 0.75, 1], ["-100vw", "0vw", "0vw"])
 
   return (
     <section ref={containerRef} className="relative z-40 bg-[var(--color-kea-light)] w-full h-[800vh]">
@@ -76,7 +75,7 @@ export default function CinematicAiSection({ isTr = true }: CinematicAiSectionPr
           
           {/* TEXT CARD (Appears on Left) */}
           <motion.div 
-            style={{ opacity: textOpacity, x: textX, y: "16vh" }}
+            style={{ x: textX, y: "16vh" }}
             className="absolute left-4 md:left-12 lg:left-[5vw] w-[90vw] md:w-[50vw] z-30"
           >
             <div className="bg-[var(--color-kea-navy)] rounded-[2rem] p-8 md:p-12 shadow-[0_0_40px_rgba(255,107,0,0.15)] border border-[var(--color-kea-orange)]/30 flex flex-col justify-center h-[62vh]">
